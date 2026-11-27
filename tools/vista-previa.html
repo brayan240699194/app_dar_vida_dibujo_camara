@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vista previa 3D</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #cbd5e1; font-family: system-ui, sans-serif; }
+    #bar { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+    #bar button { border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 700; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); cursor: pointer; }
+    #cap { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: rgba(15,23,42,.85); color: #fff; padding: 10px 16px; border-radius: 14px; max-width: 90vw; display: none; }
+    #tex { position: fixed; right: 10px; bottom: 10px; width: 160px; border: 2px solid #fff; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+  </style>
+  <script type="importmap">
+  { "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+</head>
+<body>
+<div id="bar"><button id="color">🎨 Colorear al azar</button></div>
+<p id="cap"></p>
+<canvas id="tex"></canvas>
+<script type="module">
+  /* Vista previa SIN cámara: la lámina virtual sustituye al papel y un "coloreado
+     al azar" simula la captura. Sirve para probar modelos, UV y animaciones en el PC. */
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { Particles } from '../js/particles.js';
+  import { sfx, unlockAudio } from '../js/sfx.js';
+
+  // Qué lámina mostrar:
+  //   #local          → la que se acaba de generar en tools/crear-lamina.html
+  //   ?json=<ruta>    → una lámina creada con imágenes ya guardada (assets/laminas/<id>.json)
+  //   ?exp=<id>       → una experiencia del código (mariposa, figuras…)
+  const q = new URLSearchParams(location.search);
+  let exp, sheetImage = null;
+  if (location.hash === '#local' || q.get('json')) {
+    const { makePopupExperience } = await import('../js/experiences/common/popup.js');
+    let def, img;
+    if (location.hash === '#local') ({ def, preview: img } = JSON.parse(localStorage.getItem('lv-preview') || '{}'));
+    else { def = await (await fetch(`../${q.get('json')}`)).json(); }
+    exp = makePopupExperience(def);
+    sheetImage = await new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = img || `../${exp.target.image}`; });
+  } else {
+    exp = (await import(`../js/experiences/${q.get('exp') || 'mariposa'}/index.js`)).default;
+  }
+  const A = exp.target.aspect;
+  const drawBase = (ctx, w) => (sheetImage ? ctx.drawImage(sheetImage, 0, 0, w, Math.round(w * A)) : exp.drawSheet(ctx, w));
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xcbd5e1);
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 20);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0, -1.55, 1.25);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 0, 0.1);
+  controls.update();
+
+  const anchor = new THREE.Group();     // equivale a anchor.group de MindAR (escala 1)
+  scene.add(anchor);
+  anchor.add(new THREE.HemisphereLight(0xffffff, 0x8f88b8, 1.35));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+  sun.position.set(0.55, -0.7, 1.1); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -0.9, right: 0.9, top: 0.9, bottom: -0.9, near: 0.05, far: 4 });
+  anchor.add(sun, sun.target);
+
+  // --- textura de la lámina (convención glTF: flipY = false) ---
+  const W = 800, H = Math.round(W * A);
+  const sheet = document.getElementById('tex'); sheet.width = W; sheet.height = H;
+  const sctx = sheet.getContext('2d');
+  drawBase(sctx, W);
+  const tex = new THREE.CanvasTexture(sheet);
+  tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace;
+
+  // el "papel" bajo la escena
+  const paperGeo = new THREE.PlaneGeometry(1, A);
+  const uv = paperGeo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+  const paper = new THREE.Mesh(paperGeo, new THREE.MeshStandardMaterial({ map: tex, roughness: 1 }));
+  paper.receiveShadow = true;
+  anchor.add(paper);
+
+  const cap = document.getElementById('cap');
+  const say = (text) => {
+    const h = { done: false };
+    cap.textContent = text; cap.style.display = 'block';
+    setTimeout(() => { h.done = true; cap.style.display = 'none'; }, 1200 + text.length * 55);
+    return h;
+  };
+  const particles = new Particles(anchor);
+  const hudEl = document.createElement('p');
+  hudEl.style.cssText = 'position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#f59e0b;color:#fff;font:800 20px system-ui;padding:6px 16px;border-radius:999px;display:none';
+  document.body.appendChild(hudEl);
+  const hud = {
+    show(s, t) { hudEl.style.display = 'block'; hudEl.dataset.s = s; hudEl.textContent = `🍯 ${s}   ⏱️ ${Math.ceil(t)}`; },
+    time(t) { hudEl.textContent = `🍯 ${hudEl.dataset.s || 0}   ⏱️ ${Math.max(0, Math.ceil(t))}`; },
+    hide() { hudEl.style.display = 'none'; },
+  };
+  const inst = await exp.create({ THREE, camera, anchorGroup: anchor, aspect: A, sheetTexture: tex, particles, sfx, say, stopSpeech: () => {}, toast: say, hud, best: (k, v) => v });
+  anchor.add(inst.root);
+
+  // clic sobre objetos (igual que el toque en el móvil)
+  const ray = new THREE.Raycaster();
+  let down = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+    unlockAudio();
+    ray.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1), camera);
+    const hits = ray.intersectObjects(inst.pickables.map((p) => p.object), true);
+    for (const h of hits) for (let o = h.object; o; o = o.parent) {
+      const p = inst.pickables.find((k) => k.object === o);
+      if (p) { p.onTap(inst.root.worldToLocal(h.point.clone())); return; }
+    }
+  });
+
+  /** Rellena cada zona blanca cerrada con un color al azar (simula al alumno coloreando). */
+  function randomColor(seed = Math.random()) {
+    drawBase(sctx, W);
+    const img = sctx.getImageData(0, 0, W, H), d = img.data;
+    const label = new Int32Array(W * H).fill(-1);
+    const palette = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899', '#a3e635', '#fb7185'];
+    let rnd = seed * 1e9 | 0; const rand = () => ((rnd = (rnd * 1664525 + 1013904223) | 0) >>> 0) / 4294967296;
+    const white = (i) => d[i * 4] > 200 && d[i * 4 + 1] > 200 && d[i * 4 + 2] > 200;
+    let region = 0;
+    for (let y0 = 2; y0 < H; y0 += 4) for (let x0 = 2; x0 < W; x0 += 4) {
+      const s = y0 * W + x0;
+      if (label[s] !== -1 || !white(s)) continue;
+      const stack = [s], pix = []; label[s] = region;
+      while (stack.length) {
+        const p = stack.pop(); pix.push(p);
+        const x = p % W, y = (p / W) | 0;
+        for (const q of [x > 0 ? p - 1 : -1, x < W - 1 ? p + 1 : -1, y > 0 ? p - W : -1, y < H - 1 ? p + W : -1]) {
+          if (q >= 0 && label[q] === -1 && white(q)) { label[q] = region; stack.push(q); }
+        }
+      }
+      region++;
+      if (pix.length > W * H * 0.08 || pix.length < 30) continue;   // fondo o huecos mínimos
+      const c = new THREE.Color(palette[Math.floor(rand() * palette.length)]);
+      for (const p of pix) { d[p * 4] = c.r * 255; d[p * 4 + 1] = c.g * 255; d[p * 4 + 2] = c.b * 255; }
+    }
+    sctx.putImageData(img, 0, 0);
+    tex.needsUpdate = true;
+    inst.onColorsApplied(!window.__colored);
+    window.__colored = true;
+  }
+
+  document.getElementById('color').onclick = () => { unlockAudio(); randomColor(); };
+  for (const a of inst.actions) {
+    const b = document.createElement('button');
+    b.textContent = `${a.icon} ${a.label}`;
+    b.onclick = () => { unlockAudio(); inst.runAction(a.id); };
+    document.getElementById('bar').appendChild(b);
+  }
+
+  const clock = new THREE.Clock();
+  let frozen = false;
+  function frame(dt) {
+    inst.update(dt, clock.elapsedTime);
+    particles.update(dt);
+    renderer.render(scene, camera);
+  }
+  renderer.setAnimationLoop(() => { if (!frozen) frame(Math.min(clock.getDelta(), 0.1)); });
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  // API para pruebas automatizadas
+  window.__preview = {
+    randomColor, inst, camera, controls,
+    /** Avanza la simulación N segundos de forma determinista. */
+    step(sec, fps = 30) { frozen = true; for (let i = 0; i < sec * fps; i++) { clock.elapsedTime += 1 / fps; frame(1 / fps); } },
+    view(x, y, z, tz = 0.1) { camera.position.set(x, y, z); controls.target.set(0, 0, tz); controls.update(); renderer.render(scene, camera); },
+  };
+  window.__ready = true;
+</script>
+</body>
+</html>

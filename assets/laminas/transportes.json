@@ -1,0 +1,505 @@
+{
+ "id": "transportes",
+ "fromImage": true,
+ "version": 1,
+ "title": "Medios de transporte",
+ "sheetTitle": "MEDIOS DE TRANSPORTE",
+ "subtitle": "Por aire, por tierra y por agua",
+ "lang": "es-ES",
+ "greeting": "¡Hola! Toca a los personajes para escucharlos.",
+ "intro": "Los medios de transporte nos llevan de un lugar a otro. El avión viaja por el aire, el bus por la tierra y el barco por el agua.",
+ "items": [
+  {
+   "id": "p0",
+   "label": "Avión",
+   "pts": [
+    [
+     0.2953,
+     0.3844
+    ],
+    [
+     0.3378,
+     0.3844
+    ],
+    [
+     0.3824,
+     0.4519
+    ],
+    [
+     0.4771,
+     0.4519
+    ],
+    [
+     0.4782,
+     0.4454
+    ],
+    [
+     0.4706,
+     0.4062
+    ],
+    [
+     0.4739,
+     0.4029
+    ],
+    [
+     0.5196,
+     0.4029
+    ],
+    [
+     0.5479,
+     0.4519
+    ],
+    [
+     0.6361,
+     0.4519
+    ],
+    [
+     0.6677,
+     0.4595
+    ],
+    [
+     0.6829,
+     0.4683
+    ],
+    [
+     0.6949,
+     0.4802
+    ],
+    [
+     0.7003,
+     0.4889
+    ],
+    [
+     0.6981,
+     0.4944
+    ],
+    [
+     0.6829,
+     0.5107
+    ],
+    [
+     0.6655,
+     0.5205
+    ],
+    [
+     0.6448,
+     0.526
+    ],
+    [
+     0.6241,
+     0.527
+    ],
+    [
+     0.5381,
+     0.527
+    ],
+    [
+     0.5065,
+     0.6011
+    ],
+    [
+     0.5011,
+     0.6098
+    ],
+    [
+     0.4445,
+     0.6109
+    ],
+    [
+     0.4401,
+     0.6076
+    ],
+    [
+     0.4401,
+     0.6033
+    ],
+    [
+     0.4543,
+     0.5303
+    ],
+    [
+     0.4532,
+     0.527
+    ],
+    [
+     0.34,
+     0.527
+    ],
+    [
+     0.3171,
+     0.5205
+    ],
+    [
+     0.3029,
+     0.5074
+    ],
+    [
+     0.2986,
+     0.4944
+    ],
+    [
+     0.2997,
+     0.4791
+    ],
+    [
+     0.3029,
+     0.4715
+    ],
+    [
+     0.316,
+     0.4595
+    ],
+    [
+     0.316,
+     0.4574
+    ],
+    [
+     0.2931,
+     0.391
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "anim": "float",
+   "range": 0.12,
+   "say": "¡Fiuuu! Soy el avión. Vuelo por el aire y llego lejísimos.",
+   "card": "c0",
+   "model": "assets/models/transportes/avion.glb",
+   "motion": "fly",
+   "walkSpeed": 0.12,
+   "height": 0.06,
+   "facing": "right"
+  },
+  {
+   "id": "p1",
+   "label": "Bus",
+   "pts": [
+    [
+     0.3204,
+     0.7317
+    ],
+    [
+     0.6818,
+     0.7328
+    ],
+    [
+     0.696,
+     0.7448
+    ],
+    [
+     0.7003,
+     0.7557
+    ],
+    [
+     0.7003,
+     0.8558
+    ],
+    [
+     0.6949,
+     0.8689
+    ],
+    [
+     0.6851,
+     0.8776
+    ],
+    [
+     0.6753,
+     0.8809
+    ],
+    [
+     0.6492,
+     0.8809
+    ],
+    [
+     0.6481,
+     0.8841
+    ],
+    [
+     0.647,
+     0.895
+    ],
+    [
+     0.6426,
+     0.9037
+    ],
+    [
+     0.6317,
+     0.9146
+    ],
+    [
+     0.6176,
+     0.9212
+    ],
+    [
+     0.6034,
+     0.9212
+    ],
+    [
+     0.5882,
+     0.9146
+    ],
+    [
+     0.5762,
+     0.9016
+    ],
+    [
+     0.5719,
+     0.8907
+    ],
+    [
+     0.5708,
+     0.8809
+    ],
+    [
+     0.4162,
+     0.8809
+    ],
+    [
+     0.4129,
+     0.8961
+    ],
+    [
+     0.4075,
+     0.9059
+    ],
+    [
+     0.3998,
+     0.9135
+    ],
+    [
+     0.3835,
+     0.9212
+    ],
+    [
+     0.3694,
+     0.9212
+    ],
+    [
+     0.3628,
+     0.919
+    ],
+    [
+     0.3519,
+     0.9124
+    ],
+    [
+     0.3443,
+     0.9037
+    ],
+    [
+     0.3389,
+     0.8928
+    ],
+    [
+     0.3367,
+     0.8809
+    ],
+    [
+     0.3236,
+     0.8809
+    ],
+    [
+     0.3138,
+     0.8776
+    ],
+    [
+     0.304,
+     0.8689
+    ],
+    [
+     0.2986,
+     0.8558
+    ],
+    [
+     0.2986,
+     0.7557
+    ],
+    [
+     0.3029,
+     0.7448
+    ],
+    [
+     0.3117,
+     0.7361
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "anim": "drive",
+   "range": 0.12,
+   "say": "Soy el bus. Llevo a muchas personas por la ciudad. ¡Ponte el cinturón!",
+   "card": "c1",
+   "model": "assets/models/transportes/bus.glb",
+   "motion": "drive",
+   "walkSpeed": 0.1,
+   "facing": "right"
+  },
+  {
+   "id": "p2",
+   "label": "Barco",
+   "pts": [
+    [
+     0.4042,
+     1.1128
+    ],
+    [
+     0.4902,
+     1.1128
+    ],
+    [
+     0.4967,
+     1.1182
+    ],
+    [
+     0.4978,
+     1.1215
+    ],
+    [
+     0.4989,
+     1.1552
+    ],
+    [
+     0.6851,
+     1.1552
+    ],
+    [
+     0.6883,
+     1.1585
+    ],
+    [
+     0.6873,
+     1.1618
+    ],
+    [
+     0.6328,
+     1.2401
+    ],
+    [
+     0.5958,
+     1.2401
+    ],
+    [
+     0.3661,
+     1.2401
+    ],
+    [
+     0.3106,
+     1.1596
+    ],
+    [
+     0.3149,
+     1.1552
+    ],
+    [
+     0.3955,
+     1.1552
+    ],
+    [
+     0.3966,
+     1.1215
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "anim": "sway",
+   "range": 0.12,
+   "say": "Soy el barco. Navego por ríos y mares.",
+   "card": "c2",
+   "model": "assets/models/transportes/barco.glb",
+   "motion": "swim",
+   "walkSpeed": 0.05,
+   "height": 0.015,
+   "facing": "right"
+  }
+ ],
+ "info": {
+  "title": "Medios de transporte",
+  "cards": [
+   {
+    "id": "f0",
+    "icon": "✈️",
+    "title": "Aire, tierra y agua",
+    "text": "Los transportes se agrupan según por dónde viajan: aéreos, terrestres y acuáticos."
+   },
+   {
+    "id": "f1",
+    "icon": "🚌",
+    "title": "Transporte público",
+    "text": "El bus lleva a muchas personas a la vez: así hay menos tráfico y menos contaminación."
+   },
+   {
+    "id": "c0",
+    "icon": "⭐",
+    "title": "Avión",
+    "text": "¡Fiuuu! Soy el avión. Vuelo por el aire y llego lejísimos."
+   },
+   {
+    "id": "c1",
+    "icon": "⭐",
+    "title": "Bus",
+    "text": "Soy el bus. Llevo a muchas personas por la ciudad. ¡Ponte el cinturón!"
+   },
+   {
+    "id": "c2",
+    "icon": "⭐",
+    "title": "Barco",
+    "text": "Soy el barco. Navego por ríos y mares."
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué transporte viaja por el aire?",
+   "options": [
+    "El barco",
+    "El avión",
+    "El bus"
+   ],
+   "answer": 1,
+   "explain": "El avión vuela por el aire."
+  },
+  {
+   "q": "¿Por dónde navega el barco?",
+   "options": [
+    "Por el agua",
+    "Por la carretera",
+    "Por el cielo"
+   ],
+   "answer": 0,
+   "explain": "El barco va por ríos y mares."
+  },
+  {
+   "q": "¿Cuál es un transporte terrestre?",
+   "options": [
+    "El avión",
+    "El barco",
+    "El bus"
+   ],
+   "answer": 2,
+   "explain": "El bus va por tierra."
+  }
+ ],
+ "story": [
+  {
+   "ids": [
+    "p0"
+   ],
+   "text": "¡Fiuuu! Soy el avión. Vuelo por el aire y llego lejísimos."
+  },
+  {
+   "ids": [
+    "p1"
+   ],
+   "text": "Soy el bus. Llevo a muchas personas por la ciudad. ¡Ponte el cinturón!"
+  },
+  {
+   "ids": [
+    "p2"
+   ],
+   "text": "Soy el barco. Navego por ríos y mares."
+  }
+ ]
+}

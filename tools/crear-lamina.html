@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crear lámina</title>
+  <style>
+    :root { color-scheme: light; --ink: #1e1b4b; --accent: #6d28d9; --line: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: #f5f3ff; color: #0f172a; }
+    header { background: var(--ink); color: #fff; padding: 16px 24px; display: flex; align-items: center; gap: 12px; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 0; opacity: .8; font-size: 13px; }
+    main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 60px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 460px; align-items: start; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .preview { position: sticky; top: 16px; }
+    canvas#sheet { width: 100%; height: auto; background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(30,27,75,.15); }
+    .hint { font-size: 12px; color: #64748b; margin-top: 6px; }
+    section.card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 10px rgba(30,27,75,.06); margin-bottom: 14px; }
+    section.card h2 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    section.card h2 .n { width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 8px 0 4px; }
+    input[type=text], textarea, select { width: 100%; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 9px; font: inherit; font-size: 14px; background: #fff; }
+    textarea { min-height: 60px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .drop { border: 2px dashed #a78bfa; border-radius: 12px; padding: 16px; text-align: center; color: #5b21b6; background: #faf5ff; cursor: pointer; font-weight: 600; }
+    .drop input { display: none; }
+    .char { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; }
+    .char img { width: 64px; height: 64px; object-fit: contain; background: repeating-conic-gradient(#f1f5f9 0 25%, #fff 0 50%) 50% / 12px 12px; border-radius: 8px; }
+    .char .ok { color: #15803d; font-size: 12px; font-weight: 700; }
+    .char .bad { color: #b91c1c; font-size: 12px; font-weight: 700; }
+    .mini { font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; cursor: pointer; }
+    .q { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-top: 10px; }
+    button.main { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 800; font-size: 16px; cursor: pointer; margin-top: 8px; }
+    button.alt { background: #0f766e; }
+    button.ghost { background: #e2e8f0; color: #0f172a; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    progress { width: 100%; height: 10px; margin-top: 8px; }
+    #status { font-size: 13px; margin-top: 8px; white-space: pre-wrap; }
+    .meter { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 6px; }
+    .meter > div { height: 100%; width: 0; transition: width .4s; }
+    .warn { background: #fef3c7; color: #92400e; border-radius: 10px; padding: 8px 10px; font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<header>
+  <div style="font-size:30px">🦋</div>
+  <div><h1>Crear lámina con imágenes</h1><p>Sube el dibujo y los recortes de los personajes: la app hace el resto.</p></div>
+</header>
+
+<main>
+  <div class="preview">
+    <canvas id="sheet" width="700" height="990"></canvas>
+    <p class="hint">Vista de la hoja que se imprimirá. Las líneas de colores muestran qué partes saldrán en 3D (no se imprimen).</p>
+  </div>
+
+  <div>
+    <section class="card">
+      <h2><span class="n">1</span> Datos de la lámina</h2>
+      <label>Título <input id="f-title" type="text" placeholder="Ej.: El pez payaso" maxlength="40"></label>
+      <label>Subtítulo (frase corta en la hoja) <input id="f-subtitle" type="text" placeholder="Colorea y descubre el océano" maxlength="60"></label>
+      <div class="row">
+        <label>Materia
+          <select id="f-subject">
+            <option>Ciencias Naturales</option><option>Matemáticas</option><option>Lenguaje</option>
+            <option>Ciencias Sociales</option><option>Inglés</option><option>Arte</option><option value="__otra">Otra…</option>
+          </select>
+        </label>
+        <label>Grado <input id="f-grade" type="text" placeholder="1.º – 3.º"></label>
+      </div>
+      <label id="otra-wrap" style="display:none">Nombre de la nueva materia <input id="f-subject-other" type="text" placeholder="Ej.: Educación Física"></label>
+      <label>Descripción (se ve en la biblioteca) <textarea id="f-desc" placeholder="Qué aprenderá el estudiante con esta lámina."></textarea></label>
+      <label>Explicación que se escucha con 🔊 <textarea id="f-intro" placeholder="Texto que la app lee en voz alta."></textarea></label>
+      <label>Idioma de la voz
+        <select id="f-lang"><option value="es-ES">Español</option><option value="en-US">Inglés</option></select>
+      </label>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">2</span> Dibujo para colorear</h2>
+      <label class="drop">📄 Elegir imagen de la lámina (PNG)<input id="f-page" type="file" accept="image/png,image/jpeg,image/webp"></label>
+      <p class="hint">A4 vertical (ideal 2480 × 3508 px), líneas negras sobre fondo blanco. El marco negro y el título se agregan solos.</p>
+      <div id="page-warn"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">3</span> Personajes que salen en 3D</h2>
+      <label class="drop">✂️ Agregar recortes (PNG con fondo transparente)<input id="f-cuts" type="file" accept="image/png" multiple></label>
+      <p class="hint">Un PNG por personaje, del <b>mismo tamaño</b> que la lámina y en la <b>misma posición</b>, con el resto transparente.</p>
+      <div id="chars"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">4</span> Datos curiosos <span class="hint" style="margin:0">(opcional)</span></h2>
+      <div id="facts"></div>
+      <button class="mini" id="add-fact">+ Agregar dato</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">5</span> Reto de preguntas <span class="hint" style="margin:0">(opcional)</span></h2>
+      <div id="quiz"></div>
+      <button class="mini" id="add-q">+ Agregar pregunta</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="n">6</span> Generar y guardar</h2>
+      <button class="main" id="generate" disabled>⚙️ Generar lámina</button>
+      <progress id="prog" max="100" value="0" style="display:none"></progress>
+      <div id="status"></div>
+      <div id="score" style="display:none">
+        <label style="margin-top:12px">Facilidad de reconocimiento con la cámara</label>
+        <div class="meter"><div id="score-bar"></div></div>
+        <p class="hint" id="score-text"></p>
+      </div>
+      <button class="main ghost" id="preview3d" disabled>👀 Ver en 3D (sin cámara)</button>
+      <button class="main alt" id="save" disabled>💾 Guardar en el proyecto</button>
+      <p class="hint">«Guardar» te pedirá elegir la carpeta del proyecto (la que contiene <code>index.html</code>). Funciona en Chrome o Edge de escritorio; en otros navegadores se descargan los archivos con instrucciones.</p>
+    </section>
+  </div>
+</main>
+
+<script type="module">
+import { drawFrame, seedOf, ASPECT } from '../js/experiences/common/frame.js';
+
+const $ = (id) => document.getElementById(id);
+// Zona donde va el dibujo (dentro del marco, debajo del título)
+const BOX = { x0: 0.11, y0: 0.232, x1: 0.89, y1: 1.31 };
+const BUILTIN = ['mariposa', 'sistema-solar', 'figuras', 'contemos', 'vocales', 'comunidad', 'fruits', 'mandala', 'glb'];
+const COLORS = ['#e11d48', '#2563eb', '#16a34a', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#65a30d'];
+const ANIMS = [['bounce', 'Saltar'], ['float', 'Flotar'], ['sway', 'Balancearse'], ['spin', 'Girar'], ['drive', 'Desplazarse'], ['none', 'Quieto']];
+const SOLIDS = [['card', 'De pie (como libro pop-up)'], ['extrude', 'Con volumen (sale y flota)'], ['flat', 'Plano (se eleva)']];
+
+const state = { page: null, chars: [], facts: [], quiz: [], result: null };
+
+/* ------------------------------ utilidades ------------------------------ */
+const loadImage = (file) => new Promise((res, rej) => {
+  const img = new Image();
+  img.onload = () => res(img); img.onerror = rej;
+  img.src = URL.createObjectURL(file);
+});
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'lamina';
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function fitPage() {
+  const { w, h } = state.page;
+  const bw = BOX.x1 - BOX.x0, bh = BOX.y1 - BOX.y0, s = Math.min(bw / w, bh / h);
+  return { s, ox: BOX.x0 + (bw - w * s) / 2, oy: BOX.y0 + (bh - h * s) / 2, dw: w * s, dh: h * s };
+}
+const title = () => $('f-title').value.trim() || 'Mi lámina';
+const subject = () => ($('f-subject').value === '__otra' ? $('f-subject-other').value.trim() || 'Otra materia' : $('f-subject').value);
+
+/* ------------------------------ composición ------------------------------ */
+function drawComposite(ctx, W, { outlines = false } = {}) {
+  drawFrame(ctx, W, { seed: seedOf(slug(title())), title: title().toUpperCase(), subtitle: $('f-subtitle').value.trim() });
+  if (!state.page) {
+    ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.font = `600 ${W * 0.03}px system-ui`;
+    ctx.fillText('Aquí aparecerá tu dibujo', W / 2, W * 0.75);
+    return;
+  }
+  const f = fitPage(), S = (v) => v * W;
+  ctx.drawImage(state.page.img, S(f.ox), S(f.oy), S(f.dw), S(f.dh));
+  if (outlines) {
+    state.chars.forEach((c, i) => {
+      if (!c.pts) return;
+      ctx.beginPath();
+      c.pts.forEach(([x, y], k) => (k ? ctx.lineTo(S(x), S(y)) : ctx.moveTo(S(x), S(y))));
+      ctx.closePath();
+      ctx.setLineDash([S(0.008), S(0.006)]);
+      ctx.lineWidth = S(0.005); ctx.strokeStyle = COLORS[i % COLORS.length]; ctx.stroke();
+      ctx.setLineDash([]);
+      const [lx, ly] = c.pts.reduce((a, p) => (p[1] < a[1] ? p : a));
+      ctx.fillStyle = COLORS[i % COLORS.length]; ctx.font = `800 ${S(0.022)}px system-ui`; ctx.textAlign = 'center';
+      ctx.fillText(c.name || `Personaje ${i + 1}`, S(lx), S(ly - 0.012));
+    });
+  }
+}
+function redraw() {
+  const c = $('sheet');
+  c.height = Math.round(c.width * ASPECT);
+  drawComposite(c.getContext('2d'), c.width, { outlines: true });
+  $('generate').disabled = !(state.page && state.chars.some((ch) => ch.pts));
+}
+
+/* ------------------------------ trazado del contorno ------------------------------ */
+/**
+ * Convierte un recorte PNG en un polígono (coordenadas de hoja):
+ * máscara (transparencia o, si no hay, lo que no es fondo blanco) → se unen piezas
+ * cercanas (dilatación) → componente más grande → contorno (Moore) → simplificación.
+ */
+function traceCutout(img) {
+  const P = 700, { w, h } = state.page;
+  const sc = P / w, W = P, H = Math.round(h * sc);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d', { willReadFrequently: true });
+  cx.drawImage(img, 0, 0, W, H);
+  const d = cx.getImageData(0, 0, W, H).data;
+  let mask = new Uint8Array(W * H);
+  let transparent = 0;
+  for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] < 250) transparent++;
+  if (transparent > W * H * 0.05) {
+    for (let i = 0; i < W * H; i++) mask[i] = d[i * 4 + 3] > 128 ? 1 : 0;
+  } else {
+    // sin transparencia: el personaje es todo lo que no se alcanza desde el borde por zonas blancas
+    const white = (i) => d[i * 4] > 225 && d[i * 4 + 1] > 225 && d[i * 4 + 2] > 225;
+    const out = new Uint8Array(W * H), st = [];
+    for (let x = 0; x < W; x++) st.push(x, (H - 1) * W + x);
+    for (let y = 0; y < H; y++) st.push(y * W, y * W + W - 1);
+    while (st.length) {
+      const i = st.pop();
+      if (out[i] || !white(i)) continue;
+      out[i] = 1;
+      const x = i % W;
+      if (x > 0) st.push(i - 1); if (x < W - 1) st.push(i + 1); if (i >= W) st.push(i - W); if (i < W * (H - 1)) st.push(i + W);
+    }
+    for (let i = 0; i < W * H; i++) mask[i] = out[i] ? 0 : 1;
+  }
+  // dilatación 2 px (une piezas sueltas: bigotes, patas…)
+  for (let pass = 0; pass < 2; pass++) {
+    const m2 = mask.slice();
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const i = y * W + x;
+      if (!mask[i] && (mask[i - 1] || mask[i + 1] || mask[i - W] || mask[i + W])) m2[i] = 1;
+    }
+    mask = m2;
+  }
+  // componente más grande
+  const lab = new Int32Array(W * H).fill(-1);
+  let best = -1, bestSize = 0, bestStart = -1;
+  for (let s = 0, L = 0; s < W * H; s++) {
+    if (!mask[s] || lab[s] !== -1) continue;
+    const st = [s]; lab[s] = L; let size = 0;
+    while (st.length) {
+      const i = st.pop(); size++;
+      const x = i % W;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) {
+        if (j >= 0 && j < W * H && mask[j] && lab[j] === -1) { lab[j] = L; st.push(j); }
+      }
+    }
+    if (size > bestSize) { bestSize = size; best = L; bestStart = s; }
+    L++;
+  }
+  if (best < 0 || bestSize < 200) return { error: 'No se encontró un personaje en la imagen (¿está vacía o sin transparencia?).' };
+  const fg = (x, y) => x >= 0 && y >= 0 && x < W && y < H && lab[y * W + x] === best;
+  // contorno (Moore-neighbor tracing)
+  const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  const dirOf = (dx, dy) => DIRS.findIndex(([a, b]) => a === dx && b === dy);
+  const sx = bestStart % W, sy = Math.floor(bestStart / W);
+  let x = sx, y = sy, b = 4;
+  const pts = [[x, y]];
+  for (let it = 0; it < W * H; it++) {
+    let k = 1;
+    for (; k <= 8; k++) { const [dx, dy] = DIRS[(b + k) % 8]; if (fg(x + dx, y + dy)) break; }
+    if (k > 8) break;
+    const [pdx, pdy] = DIRS[(b + k - 1) % 8], [dx, dy] = DIRS[(b + k) % 8];
+    const bx = x + pdx, by = y + pdy;
+    x += dx; y += dy;
+    b = dirOf(bx - x, by - y);
+    if (x === sx && y === sy) break;
+    pts.push([x, y]);
+  }
+  // simplificación Douglas–Peucker
+  const simplify = (P2, eps) => {
+    if (P2.length < 3) return P2;
+    const [a, z] = [P2[0], P2[P2.length - 1]];
+    let idx = 0, dmax = 0;
+    const L2 = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1;
+    for (let i = 1; i < P2.length - 1; i++) {
+      const dd = Math.abs((z[1] - a[1]) * P2[i][0] - (z[0] - a[0]) * P2[i][1] + z[0] * a[1] - z[1] * a[0]) / L2;
+      if (dd > dmax) { dmax = dd; idx = i; }
+    }
+    return dmax > eps ? [...simplify(P2.slice(0, idx + 1), eps).slice(0, -1), ...simplify(P2.slice(idx), eps)] : [a, z];
+  };
+  const half = Math.floor(pts.length / 2);
+  let poly = [...simplify(pts.slice(0, half + 1), 1.2).slice(0, -1), ...simplify(pts.slice(half), 1.2).slice(0, -1)];
+  if (poly.length < 3) return { error: 'El contorno es demasiado pequeño.' };
+  const f = fitPage();
+  poly = poly.map(([px, py]) => [+(f.ox + (px / sc) * f.s).toFixed(4), +(f.oy + (py / sc) * f.s).toFixed(4)]);
+  return { pts: poly, area: bestSize / (W * H) };
+}
+
+/* ------------------------------ formulario ------------------------------ */
+$('f-subject').onchange = () => { $('otra-wrap').style.display = $('f-subject').value === '__otra' ? 'block' : 'none'; };
+['f-title', 'f-subtitle'].forEach((id) => $(id).addEventListener('input', redraw));
+
+$('f-page').onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = await loadImage(file);
+  state.page = { img, w: img.naturalWidth, h: img.naturalHeight };
+  const warn = [];
+  const ratio = img.naturalHeight / img.naturalWidth;
+  if (ratio < 1.2) warn.push('La imagen no es vertical. Se verá más pequeña dentro de la hoja.');
+  if (img.naturalWidth < 1200) warn.push(`Resolución baja (${img.naturalWidth} px de ancho): se recomienda 2480 px para imprimir nítido.`);
+  $('page-warn').innerHTML = warn.map((w) => `<div class="warn">⚠️ ${esc(w)}</div>`).join('');
+  for (const c of state.chars) Object.assign(c, traceCutout(c.img));
+  renderChars(); redraw();
+};
+
+$('f-cuts').onchange = async (e) => {
+  if (!state.page) { alert('Primero sube el dibujo de la lámina (paso 2).'); e.target.value = ''; return; }
+  for (const file of e.target.files) {
+    const img = await loadImage(file);
+    const name = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/^\w/, (m) => m.toUpperCase());
+    state.chars.push({ img, url: img.src, name, say: '', solid: 'card', anim: 'bounce', ...traceCutout(img) });
+  }
+  e.target.value = '';
+  renderChars(); redraw();
+};
+
+function renderChars() {
+  $('chars').innerHTML = state.chars.map((c, i) => `
+    <div class="char">
+      <img src="${c.url}" alt="">
+      <div>
+        <div class="row">
+          <label style="margin-top:0">Nombre <input type="text" data-i="${i}" data-k="name" value="${esc(c.name)}"></label>
+          <label style="margin-top:0">Animación <select data-i="${i}" data-k="anim">${ANIMS.map(([v, t]) => `<option value="${v}" ${c.anim === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+        </div>
+        <label>Cómo sale del papel <select data-i="${i}" data-k="solid">${SOLIDS.map(([v, t]) => `<option value="${v}" ${c.solid === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+        <label>Qué dice al tocarlo <input type="text" data-i="${i}" data-k="say" value="${esc(c.say)}" placeholder="Ej.: ¡Soy el pez payaso y vivo entre anémonas!"></label>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px">
+          ${c.error ? `<span class="bad">✖ ${esc(c.error)}</span>` : `<span class="ok" style="color:${COLORS[i % COLORS.length]}">✔ Contorno detectado (${c.pts.length} puntos)</span>`}
+          <button class="mini" data-del="${i}">Quitar</button>
+        </div>
+      </div>
+    </div>`).join('');
+  $('chars').querySelectorAll('[data-k]').forEach((el) => el.addEventListener('input', () => {
+    state.chars[el.dataset.i][el.dataset.k] = el.value;
+    if (el.dataset.k === 'name') redraw();
+  }));
+  $('chars').querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { state.chars.splice(+b.dataset.del, 1); renderChars(); redraw(); });
+}
+
+$('add-fact').onclick = () => { state.facts.push({ icon: '💡', title: '', text: '' }); renderFacts(); };
+function renderFacts() {
+  $('facts').innerHTML = state.facts.map((f, i) => `
+    <div class="q">
+      <div class="row" style="grid-template-columns:70px 1fr">
+        <label style="margin-top:0">Ícono <input type="text" data-f="${i}" data-k="icon" value="${esc(f.icon)}" maxlength="4"></label>
+        <label style="margin-top:0">Título <input type="text" data-f="${i}" data-k="title" value="${esc(f.title)}"></label>
+      </div>
+      <label>Texto <textarea data-f="${i}" data-k="text">${esc(f.text)}</textarea></label>
+      <button class="mini" data-fdel="${i}">Quitar</button>
+    </div>`).join('');
+  $('facts').querySelectorAll('[data-k]').forEach((el) => el.addEventListener('input', () => { state.facts[el.dataset.f][el.dataset.k] = el.value; }));
+  $('facts').querySelectorAll('[data-fdel]').forEach((b) => b.onclick = () => { state.facts.splice(+b.dataset.fdel, 1); renderFacts(); });
+}
+
+$('add-q').onclick = () => { state.quiz.push({ q: '', options: ['', '', ''], answer: 0, explain: '' }); renderQuiz(); };
+function renderQuiz() {
+  $('quiz').innerHTML = state.quiz.map((q, i) => `
+    <div class="q">
+      <label style="margin-top:0">Pregunta ${i + 1} <input type="text" data-q="${i}" data-k="q" value="${esc(q.q)}"></label>
+      ${q.options.map((o, j) => `<label style="display:flex;gap:8px;align-items:center;font-weight:500">
+        <input type="radio" name="ans${i}" data-q="${i}" data-ans="${j}" ${q.answer === j ? 'checked' : ''}> Opción ${j + 1}${q.answer === j ? ' (correcta)' : ''}
+        <input type="text" data-q="${i}" data-opt="${j}" value="${esc(o)}" style="flex:1"></label>`).join('')}
+      <label>Explicación tras responder <input type="text" data-q="${i}" data-k="explain" value="${esc(q.explain)}"></label>
+      <button class="mini" data-qdel="${i}">Quitar</button>
+    </div>`).join('');
+  $('quiz').querySelectorAll('[data-k]').forEach((el) => el.addEventListener('input', () => { state.quiz[el.dataset.q][el.dataset.k] = el.value; }));
+  $('quiz').querySelectorAll('[data-opt]').forEach((el) => el.addEventListener('input', () => { state.quiz[el.dataset.q].options[el.dataset.opt] = el.value; }));
+  $('quiz').querySelectorAll('[data-ans]').forEach((el) => el.addEventListener('change', () => { state.quiz[el.dataset.q].answer = +el.dataset.ans; renderQuiz(); }));
+  $('quiz').querySelectorAll('[data-qdel]').forEach((b) => b.onclick = () => { state.quiz.splice(+b.dataset.qdel, 1); renderQuiz(); });
+}
+
+/* ------------------------------ generación ------------------------------ */
+const render = (w) => {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = Math.round(w * ASPECT);
+  drawComposite(c.getContext('2d'), w);
+  return c;
+};
+const toBlob = (c, type = 'image/png', q) => new Promise((r) => c.toBlob(r, type, q));
+const blobToDataURL = (b) => new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+
+function buildDefinition(id) {
+  const chars = state.chars.filter((c) => c.pts);
+  const charCards = chars.map((c, i) => ({ id: `c${i}`, icon: '⭐', title: c.name || `Personaje ${i + 1}`, text: c.say || `Este es ${c.name}.` }));
+  const facts = state.facts.filter((f) => f.title || f.text).map((f, i) => ({ id: `f${i}`, icon: f.icon || '💡', title: f.title, text: f.text }));
+  const names = chars.map((c) => c.name).filter(Boolean);
+  return {
+    id, fromImage: true, version: 1,
+    title: title(), sheetTitle: title().toUpperCase(), subtitle: $('f-subtitle').value.trim(),
+    lang: $('f-lang').value,
+    greeting: $('f-lang').value.startsWith('en') ? 'Hello! Touch the characters to hear them.' : `¡Hola! Toca ${names.length > 1 ? 'a los personajes' : `a ${names[0] || 'tu personaje'}`} para escucharlos.`,
+    intro: $('f-intro').value.trim() || $('f-desc').value.trim() || title(),
+    items: chars.map((c, i) => ({
+      id: `p${i}`, label: c.name || `Personaje ${i + 1}`, pts: c.pts,
+      solid: c.solid, thick: c.solid === 'card', depth: c.solid === 'flat' ? 0.012 : undefined,
+      lift: c.solid === 'card' ? 0 : c.solid === 'flat' ? 0.08 : 0.04,
+      anim: c.anim === 'none' ? undefined : c.anim, range: 0.12,
+      say: c.say || c.name, card: `c${i}`,
+      // modelo .glb de Blender (opcional) y cómo se mueve (ver js/experiences/common/popup.js)
+      ...(c.model ? Object.fromEntries(['model', 'motion', 'walkSpeed', 'height', 'facing', 'turn'].filter((k) => c[k] != null).map((k) => [k, c[k]])) : {}),
+    })),
+    info: { title: title(), cards: [...facts, ...charCards] },
+    quiz: state.quiz.filter((q) => q.q && q.options.every(Boolean)),
+    story: chars.map((c, i) => ({ ids: [`p${i}`], text: c.say || c.name })),
+  };
+}
+
+/** Compilador oficial de MindAR (100 % en el navegador) + puntaje de reconocimiento. */
+async function compileMind(canvas, onProgress) {
+  const { Compiler } = await import('https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js');
+  const img = new Image();
+  img.src = canvas.toDataURL('image/png');
+  await img.decode();
+  const compiler = new Compiler();
+  const data = await compiler.compileImageTargets([img], (p) => onProgress?.(p));
+  let points = 0;
+  try {
+    for (const lvl of (data?.[0] || compiler.data?.[0])?.matchingData || []) points += (lvl.maximaPoints?.length || 0) + (lvl.minimaPoints?.length || 0);
+  } catch { /* */ }
+  return { blob: new Blob([await compiler.exportData()], { type: 'application/octet-stream' }), points };
+}
+
+async function generate(onProgress) {
+  const id0 = state.forceId || slug(title());
+  const id = BUILTIN.includes(id0) ? `${id0}-2` : id0;
+  const target = render(1000);
+  const { blob: mind, points } = await compileMind(target, onProgress);
+  const files = {
+    [`assets/targets/${id}.mind`]: mind,
+    [`assets/targets/${id}.png`]: await toBlob(target),
+    [`assets/targets/${id}-impresion.png`]: await toBlob(render(2480)),
+    [`assets/targets/${id}-preview.webp`]: await toBlob(render(1000), 'image/webp', 0.85),
+    [`assets/targets/${id}-thumb.webp`]: await toBlob(render(360), 'image/webp', 0.8),
+  };
+  const def = buildDefinition(id);
+  files[`assets/laminas/${id}.json`] = new Blob([JSON.stringify(def, null, 1)], { type: 'application/json' });
+  const entry = { id, title: def.title, desc: $('f-desc').value.trim(), grade: $('f-grade').value.trim(), subject: subject() };
+  return { id, def, files, entry, points };
+}
+
+function showScore(points) {
+  // Calibrado con las 8 láminas incluidas (todas probadas coloreadas): 2700–4300 puntos.
+  // Ojo: el número no detecta dibujos REPETITIVOS (filas de figuras idénticas), que también dificultan el reconocimiento.
+  const pct = Math.min(100, (points / 4000) * 100);
+  const [color, text] = points >= 2700 ? ['#16a34a', 'Muy buena: similar a las láminas incluidas, la cámara la reconocerá rápido.']
+    : points >= 1800 ? ['#d97706', 'Aceptable. Para mejorarla, agrega zonas negras rellenas (fondos, suelo, etiquetas) o más detalles.']
+    : ['#dc2626', 'Baja: agrega fondos o detalles en negro sólido y evita grandes áreas vacías.'];
+  $('score').style.display = 'block';
+  $('score-bar').style.width = `${pct}%`; $('score-bar').style.background = color;
+  $('score-text').textContent = `${points} puntos característicos. ${text}`;
+}
+
+$('generate').onclick = async () => {
+  $('generate').disabled = true; $('prog').style.display = 'block'; $('prog').value = 0;
+  $('status').textContent = 'Generando la hoja y el archivo de reconocimiento… (1–2 minutos)';
+  try {
+    state.result = await generate((p) => { $('prog').value = p; });
+    showScore(state.result.points);
+    $('status').textContent = `✔ Lámina «${state.result.def.title}» lista (id: ${state.result.id}). Revísala en 3D y guárdala.`;
+    $('save').disabled = false; $('preview3d').disabled = false;
+  } catch (err) {
+    console.error(err); $('status').textContent = `✖ Error: ${err.message}`;
+  }
+  $('generate').disabled = false; $('prog').style.display = 'none';
+};
+
+$('preview3d').onclick = async () => {
+  const r = state.result;
+  const preview = await blobToDataURL(r.files[`assets/targets/${r.id}-preview.webp`]);
+  try { localStorage.setItem('lv-preview', JSON.stringify({ def: r.def, preview })); }
+  catch { alert('No se pudo abrir la vista previa (almacenamiento lleno).'); return; }
+  window.open('vista-previa.html#local', '_blank');
+};
+
+/* ------------------------------ guardado ------------------------------ */
+async function writeFile(root, path, blob) {
+  const parts = path.split('/');
+  let dir = root;
+  for (const p of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(p, { create: true });
+  const fh = await dir.getFileHandle(parts.at(-1), { create: true });
+  const w = await fh.createWritable(); await w.write(blob); await w.close();
+}
+async function readCatalog(root) {
+  try {
+    const dir = await (await root.getDirectoryHandle('assets')).getDirectoryHandle('laminas');
+    return JSON.parse(await (await (await dir.getFileHandle('catalogo.json')).getFile()).text());
+  } catch { return []; }
+}
+const upsert = (list, entry) => [...list.filter((e) => e.id !== entry.id), entry];
+function download(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+
+$('save').onclick = async () => {
+  const r = state.result;
+  if ('showDirectoryPicker' in window) {
+    try {
+      const root = await window.showDirectoryPicker({ mode: 'readwrite', id: 'lamina-viva' });
+      try { await root.getFileHandle('index.html'); await root.getDirectoryHandle('assets'); }
+      catch { alert('Esa carpeta no es la del proyecto. Elige la carpeta que contiene index.html y assets/.'); return; }
+      for (const [path, blob] of Object.entries(r.files)) await writeFile(root, path, blob);
+      const cat = upsert(await readCatalog(root), r.entry);
+      await writeFile(root, 'assets/laminas/catalogo.json', new Blob([JSON.stringify(cat, null, 2)], { type: 'application/json' }));
+      $('status').textContent = `✔ Guardada en el proyecto. Ya aparece en la Biblioteca → ${r.entry.subject}. Recarga la app.`;
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;
+      console.error(err);
+    }
+  }
+  // Alternativa: descargar los archivos
+  for (const [path, blob] of Object.entries(r.files)) download(blob, path.split('/').at(-1));
+  let cat = [];
+  try { cat = await (await fetch('../assets/laminas/catalogo.json', { cache: 'no-cache' })).json(); } catch { /* */ }
+  download(new Blob([JSON.stringify(upsert(cat, r.entry), null, 2)], { type: 'application/json' }), 'catalogo.json');
+  $('status').textContent = `Archivos descargados. Cópialos así:\n• ${r.id}.mind, ${r.id}.png, ${r.id}-impresion.png, ${r.id}-preview.webp, ${r.id}-thumb.webp → assets/targets/\n• ${r.id}.json y catalogo.json → assets/laminas/`;
+};
+
+// API para pruebas automatizadas
+window.__crear = {
+  async run({ page, cutouts, fields, chars = [], quiz = [], facts = [], id = null }) {
+    state.forceId = id;
+    const toImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = src; });
+    for (const [k, v] of Object.entries(fields || {})) $(k).value = v;
+    const img = await toImg(page);
+    state.page = { img, w: img.naturalWidth, h: img.naturalHeight };
+    state.chars = [];
+    for (let i = 0; i < cutouts.length; i++) {
+      const ci = await toImg(cutouts[i]);
+      state.chars.push({ img: ci, url: cutouts[i], name: '', say: '', solid: 'card', anim: 'bounce', ...chars[i], ...traceCutout(ci) });
+    }
+    state.quiz = quiz; state.facts = facts;
+    renderChars(); redraw();
+    const r = await generate((p) => { window.__progress = p; });
+    state.result = r;
+    const out = {};
+    for (const [path, blob] of Object.entries(r.files)) out[path] = (await blobToDataURL(blob)).split(',')[1];
+    return { id: r.id, entry: r.entry, points: r.points, files: out, outline: state.chars.map((c) => c.pts?.length || c.error) };
+  },
+};
+redraw();
+</script>
+</body>
+</html>

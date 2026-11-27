@@ -1,0 +1,96 @@
+{
+ "title": "Los colores del arcoíris",
+ "subtitle": "Colorea cada franja con su color",
+ "subject": "Arte",
+ "grade": "Inicial – 3.º",
+ "desc": "El arcoíris, el sol y las nubes cobran vida. Aprende el orden de los colores y cómo mezclarlos.",
+ "intro": "El arcoíris aparece cuando la luz del sol atraviesa las gotas de lluvia. Sus colores siempre van en el mismo orden: rojo, naranja, amarillo, verde, azul y morado.",
+ "chars": {
+  "p-arcoiris": {
+   "name": "Arcoíris",
+   "say": "¡Soy el arcoíris! Rojo, naranja, amarillo, verde, azul y morado.",
+   "solid": "card",
+   "anim": "none",
+   "model": "assets/models/arcoiris/arcoiris.glb",
+   "motion": "stay"
+  },
+  "p-sol": {
+   "name": "Sol",
+   "say": "¡Hola! Cuando brillo después de la lluvia, aparece el arcoíris.",
+   "solid": "card",
+   "anim": "spin",
+   "model": "assets/models/arcoiris/sol.glb",
+   "turn": false,
+   "motion": "fly",
+   "walkSpeed": 0.025,
+   "height": 0.22
+  },
+  "p-nube1": {
+   "name": "Nube",
+   "say": "Soy una nube y llevo gotitas de lluvia.",
+   "solid": "card",
+   "anim": "float",
+   "model": "assets/models/arcoiris/nube1.glb",
+   "turn": false,
+   "motion": "fly",
+   "walkSpeed": 0.035,
+   "height": 0.05
+  },
+  "p-nube2": {
+   "name": "Nube",
+   "say": "¡Plic, plic! De mis gotas nace el arcoíris.",
+   "solid": "card",
+   "anim": "float",
+   "model": "assets/models/arcoiris/nube2.glb",
+   "turn": false,
+   "motion": "fly",
+   "walkSpeed": 0.035,
+   "height": 0.05
+  }
+ },
+ "facts": [
+  {
+   "icon": "🌈",
+   "title": "¿Cómo se forma?",
+   "text": "La luz del sol se separa en colores al pasar por las gotas de agua."
+  },
+  {
+   "icon": "🎨",
+   "title": "Mezclar colores",
+   "text": "Rojo + amarillo = naranja. Azul + amarillo = verde. Rojo + azul = morado."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué necesita el arcoíris para aparecer?",
+   "options": [
+    "Sol y lluvia",
+    "Solo viento",
+    "La noche"
+   ],
+   "answer": 0,
+   "explain": "Aparece cuando el sol ilumina las gotas de lluvia."
+  },
+  {
+   "q": "Rojo + amarillo = …",
+   "options": [
+    "Verde",
+    "Naranja",
+    "Morado"
+   ],
+   "answer": 1,
+   "explain": "Rojo y amarillo hacen naranja."
+  },
+  {
+   "q": "¿Qué color va primero (arriba) en el arcoíris?",
+   "options": [
+    "Azul",
+    "Verde",
+    "Rojo"
+   ],
+   "answer": 2,
+   "explain": "El rojo va arriba, por fuera."
+  }
+ ],
+ "lang": "es-ES"
+}

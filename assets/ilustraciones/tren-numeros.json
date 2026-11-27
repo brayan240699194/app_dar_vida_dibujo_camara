@@ -1,0 +1,92 @@
+{
+ "title": "El tren de los números",
+ "subtitle": "Cuenta lo que lleva cada vagón",
+ "subject": "Matemáticas",
+ "grade": "Inicial – 1.º",
+ "desc": "Un tren con vagones del 1 al 3 y globos para contar. ¡Suma todo lo que lleva!",
+ "intro": "Este tren lleva números. El vagón 2 lleva dos pelotas y el vagón 3 lleva tres cajas. ¿Cuántos globos ves en el cielo?",
+ "chars": {
+  "p-locomotora": {
+   "name": "Locomotora",
+   "say": "¡Chucu chucu! Soy la locomotora número uno y jalo todo el tren.",
+   "solid": "card",
+   "anim": "bounce",
+   "model": "assets/models/tren/locomotora.glb",
+   "turn": false,
+   "motion": "stay"
+  },
+  "p-vagon2": {
+   "name": "Vagón 2",
+   "say": "Soy el vagón dos y llevo dos pelotas. ¡Uno, dos!",
+   "solid": "card",
+   "anim": "bounce",
+   "model": "assets/models/tren/vagon2.glb",
+   "turn": false,
+   "motion": "stay"
+  },
+  "p-vagon3": {
+   "name": "Vagón 3",
+   "say": "Soy el vagón tres y llevo tres cajas. ¡Uno, dos, tres!",
+   "solid": "card",
+   "anim": "bounce",
+   "model": "assets/models/tren/vagon3.glb",
+   "turn": false,
+   "motion": "stay"
+  },
+  "p-globos": {
+   "name": "Globos",
+   "say": "¡Somos cuatro globos! Uno, dos, tres, cuatro.",
+   "solid": "card",
+   "anim": "float",
+   "model": "assets/models/tren/globos.glb",
+   "motion": "fly",
+   "height": 0.04,
+   "walkSpeed": 0.03
+  }
+ },
+ "facts": [
+  {
+   "icon": "➕",
+   "title": "Sumar es juntar",
+   "text": "Si juntas 1 + 2 + 3 obtienes 6. ¡Cuenta todo lo que lleva el tren!"
+  },
+  {
+   "icon": "🎈",
+   "title": "Contar de uno en uno",
+   "text": "Toca cada globo mientras cuentas para no repetir ninguno."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuántas pelotas lleva el vagón 2?",
+   "options": [
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "explain": "El vagón 2 lleva dos pelotas."
+  },
+  {
+   "q": "¿Cuántos globos hay en el cielo?",
+   "options": [
+    "3",
+    "5",
+    "4"
+   ],
+   "answer": 2,
+   "explain": "Hay cuatro globos."
+  },
+  {
+   "q": "¿Cuánto es 1 + 2 + 3?",
+   "options": [
+    "6",
+    "5",
+    "7"
+   ],
+   "answer": 0,
+   "explain": "1 + 2 = 3, y 3 + 3 = 6."
+  }
+ ],
+ "lang": "es-ES"
+}

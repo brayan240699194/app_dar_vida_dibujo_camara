@@ -1,0 +1,51 @@
+[
+  {
+    "id": "el-oceano",
+    "title": "El océano",
+    "desc": "Animales marinos: el pez y la tortuga salen del mar.",
+    "grade": "1.º – 3.º",
+    "subject": "Ciencias Naturales"
+  },
+  {
+    "id": "abecedario",
+    "title": "El abecedario: A, B, C",
+    "desc": "Abeja, ballena y casa: tres palabras para aprender la A, la B y la C.",
+    "grade": "Inicial – 1.º",
+    "subject": "Lenguaje"
+  },
+  {
+    "id": "arcoiris",
+    "title": "Los colores del arcoíris",
+    "desc": "El arcoíris, el sol y las nubes cobran vida. Aprende el orden de los colores y cómo mezclarlos.",
+    "grade": "Inicial – 3.º",
+    "subject": "Arte"
+  },
+  {
+    "id": "granja",
+    "title": "Animales de la granja",
+    "desc": "La vaca, la gallina y el cerdo salen de la granja y te cuentan qué nos dan.",
+    "grade": "Inicial – 2.º",
+    "subject": "Ciencias Naturales"
+  },
+  {
+    "id": "pets",
+    "title": "My Pets",
+    "desc": "Dog, cat y bird: vocabulario de mascotas en inglés, con voz en inglés.",
+    "grade": "1.º – 4.º",
+    "subject": "Inglés"
+  },
+  {
+    "id": "transportes",
+    "title": "Medios de transporte",
+    "desc": "El avión, el bus y el barco: cómo viajan las personas por aire, tierra y agua.",
+    "grade": "1.º – 3.º",
+    "subject": "Ciencias Sociales"
+  },
+  {
+    "id": "tren-numeros",
+    "title": "El tren de los números",
+    "desc": "Un tren con vagones del 1 al 3 y globos para contar. ¡Suma todo lo que lleva!",
+    "grade": "Inicial – 1.º",
+    "subject": "Matemáticas"
+  }
+]

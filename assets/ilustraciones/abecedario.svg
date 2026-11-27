@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <style>
+    .l{fill:#fff;stroke:#000;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+    .m{fill:none;stroke:#000;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .k{fill:#000}.w{fill:#fff}
+    .big{fill:#fff;stroke:#000;stroke-width:9;stroke-linejoin:round;font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle}
+    .t{font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle;fill:#000}
+  </style>
+  <g id="fondo">
+    <text class="big" x="215" y="580" font-size="290">A</text>
+    <text class="big" x="215" y="1010" font-size="290">B</text>
+    <text class="big" x="215" y="1440" font-size="290">C</text>
+    <rect class="l" x="420" y="425" width="300" height="92" rx="46"/><text class="t" x="570" y="490" font-size="54">ABEJA</text>
+    <rect class="l" x="420" y="855" width="300" height="92" rx="46"/><text class="t" x="570" y="920" font-size="50">BALLENA</text>
+    <rect class="l" x="420" y="1285" width="300" height="92" rx="46"/><text class="t" x="570" y="1350" font-size="54">CASA</text>
+    <path class="m" d="M60 685H1180M60 1115H1180" stroke-dasharray="4 18"/>
+    <path class="l" d="M0 1570H1240V1754H0Z"/>
+    <text class="t" x="620" y="1665" font-size="56" letter-spacing="14">D E F G H I J K L</text>
+    <text class="t" x="620" y="1720" font-size="30">¿Qué palabra empieza con cada letra?</text>
+  </g>
+
+  <g id="p-abeja">
+    <path class="m" d="M840 410q-30-70-70-70M870 405q10-75 55-90"/><circle class="k" cx="768" cy="340" r="14"/><circle class="k" cx="928" cy="314" r="14"/>
+    <ellipse class="l" cx="935" cy="380" rx="62" ry="40" transform="rotate(-28 935 380)"/>
+    <ellipse class="l" cx="1020" cy="372" rx="62" ry="40" transform="rotate(22 1020 372)"/>
+    <path class="l" d="M1110 470l52 6l-48 26z"/>
+    <ellipse class="l" cx="980" cy="480" rx="135" ry="92"/>
+    <path class="k" d="M935 392q-28 88 0 176h44q-28-88 0-176z"/>
+    <path class="k" d="M1025 396q-24 84 0 168h40q-26-84 0-168z"/>
+    <circle class="l" cx="845" cy="475" r="64"/>
+    <circle class="k" cx="826" cy="458" r="12"/><circle class="w" cx="830" cy="454" r="4"/>
+    <circle class="k" cx="868" cy="458" r="12"/><circle class="w" cx="872" cy="454" r="4"/>
+    <path class="m" d="M822 500q25 22 50 0"/>
+  </g>
+
+  <g id="p-ballena">
+    <path class="m" d="M905 760q-10-60-50-80M920 755q5-70 40-95M935 760q20-55 70-60"/>
+    <path class="l" d="M770 905q0-145 175-145q175 0 185 125q55-45 85-115q25 60-25 125q40 40 20 95q-60-10-95-62q-40 95-175 95q-170 0-170-118z"/>
+    <path class="m" d="M800 960q90 50 220 10"/>
+    <path class="m" d="M830 1005q70 30 160 8"/>
+    <circle class="k" cx="860" cy="880" r="14"/><circle class="w" cx="865" cy="874" r="5"/>
+    <path class="m" d="M800 920q30 22 70 14"/>
+  </g>
+
+  <g id="p-casa">
+    <rect class="l" x="1020" y="1180" width="44" height="90" rx="6"/>
+    <path class="m" d="M1042 1170q-20-30 10-55q-25-30 5-55"/>
+    <rect class="l" x="840" y="1300" width="240" height="190" rx="8"/>
+    <path class="l" d="M805 1312L960 1185L1115 1312Z"/>
+    <rect class="l" x="925" y="1385" width="70" height="105" rx="8"/><circle class="k" cx="980" cy="1440" r="7"/>
+    <rect class="l" x="860" y="1330" width="52" height="48" rx="4"/><path class="m" d="M886 1330v48M860 1354h52"/>
+    <rect class="l" x="1008" y="1330" width="52" height="48" rx="4"/><path class="m" d="M1034 1330v48M1008 1354h52"/>
+    <circle class="l" cx="960" cy="1262" r="20"/>
+  </g>
+</svg>

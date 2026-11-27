@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <style>
+    .l{fill:#fff;stroke:#000;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+    .m{fill:none;stroke:#000;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .k{fill:#000}.w{fill:#fff}
+    .n{fill:#fff;stroke:#000;stroke-width:6;font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle}
+    .t{font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle}
+  </style>
+  <g id="fondo">
+    <path class="l" d="M480 900L640 690L760 820L900 640L1060 830L1240 700V900Z"/>
+    <path class="m" d="M600 742l40-52 34 40M860 690l40-50 46 54"/>
+    <path class="l" d="M760 300a40 40 0 0 1 50-55a60 60 0 0 1 110-8a46 46 0 0 1 66 58z"/>
+    <path class="l" d="M980 470a32 32 0 0 1 40-44a48 48 0 0 1 88-6a37 37 0 0 1 52 46z"/>
+    <rect class="l" x="610" y="410" width="560" height="96" rx="48"/>
+    <text class="t" x="890" y="474" font-size="46" fill="#000">¿Cuántos globos hay?</text>
+    <rect class="l" x="790" y="530" width="200" height="90" rx="20"/>
+    <path class="l" d="M0 1290H1240V1754H0Z"/>
+    <path d="M0 1302H1240M0 1336H1240" stroke="#fff" stroke-width="8"/>
+    <g class="m">
+      <rect x="30" y="1296" width="22" height="46" rx="4"/><rect x="130" y="1296" width="22" height="46" rx="4"/><rect x="230" y="1296" width="22" height="46" rx="4"/>
+      <rect x="330" y="1296" width="22" height="46" rx="4"/><rect x="430" y="1296" width="22" height="46" rx="4"/><rect x="530" y="1296" width="22" height="46" rx="4"/>
+      <rect x="630" y="1296" width="22" height="46" rx="4"/><rect x="730" y="1296" width="22" height="46" rx="4"/><rect x="830" y="1296" width="22" height="46" rx="4"/>
+      <rect x="930" y="1296" width="22" height="46" rx="4"/><rect x="1030" y="1296" width="22" height="46" rx="4"/><rect x="1130" y="1296" width="22" height="46" rx="4"/>
+    </g>
+    <text class="t" x="620" y="1480" font-size="78" fill="#000">1 + 2 + 3 = ____</text>
+    <text class="t" x="620" y="1580" font-size="40" fill="#000">Cuenta lo que lleva cada vagón</text>
+    <g class="m"><circle cx="120" cy="1660" r="16"/><circle cx="300" cy="1690" r="10"/><circle cx="520" cy="1660" r="14"/><circle cx="760" cy="1700" r="12"/><circle cx="980" cy="1660" r="16"/><circle cx="1140" cy="1700" r="10"/></g>
+  </g>
+
+  <g id="p-globos">
+    <path class="m" d="M180 500Q230 620 300 720M300 455Q300 600 300 720M420 515Q380 620 300 720M290 600Q300 660 300 720"/>
+    <ellipse class="l" cx="180" cy="420" rx="70" ry="85"/><path class="l" d="M170 504l10 14 10-14z"/>
+    <ellipse class="l" cx="300" cy="370" rx="70" ry="85"/><path class="l" d="M290 454l10 14 10-14z"/>
+    <ellipse class="l" cx="420" cy="430" rx="70" ry="85"/><path class="l" d="M410 514l10 14 10-14z"/>
+    <ellipse class="l" cx="290" cy="530" rx="62" ry="74"/><path class="l" d="M280 602l10 14 10-14z"/>
+    <path class="m" d="M150 380q10-30 35-38M270 330q10-30 35-38M390 390q10-30 35-38M265 495q10-28 30-35"/>
+    <path class="l" d="M300 720l-30 20l30 6l30-6z"/>
+  </g>
+
+  <g id="p-locomotora">
+    <circle class="l" cx="875" cy="880" r="34"/><circle class="l" cx="925" cy="825" r="44"/><circle class="l" cx="990" cy="790" r="34"/>
+    <path class="l" d="M850 1040V975h-22l12-42h86l12 42h-22v65z"/>
+    <rect class="l" x="980" y="960" width="180" height="200" rx="14"/>
+    <rect class="l" x="1010" y="990" width="120" height="80" rx="10"/>
+    <rect class="l" x="820" y="1040" width="175" height="120" rx="55"/>
+    <text class="n" x="1070" y="1150" font-size="80">1</text>
+    <rect class="l" x="810" y="1160" width="360" height="50" rx="10"/>
+    <path class="l" d="M812 1170l-52 42h52z"/>
+    <circle class="l" cx="870" cy="1240" r="45"/><circle class="k" cx="870" cy="1240" r="13"/>
+    <circle class="l" cx="1000" cy="1240" r="45"/><circle class="k" cx="1000" cy="1240" r="13"/>
+    <circle class="l" cx="1120" cy="1240" r="45"/><circle class="k" cx="1120" cy="1240" r="13"/>
+    <circle class="l" cx="840" cy="1095" r="18"/>
+  </g>
+
+  <g id="p-vagon2">
+    <path class="m" d="M780 1180h32"/>
+    <circle class="l" cx="560" cy="1008" r="52"/><path class="m" d="M512 990q48 30 96 0"/>
+    <circle class="l" cx="690" cy="1008" r="52"/><path class="m" d="M690 956v104"/>
+    <rect class="l" x="470" y="1060" width="310" height="150" rx="16"/>
+    <text class="n" x="625" y="1180" font-size="110">2</text>
+    <circle class="l" cx="540" cy="1240" r="45"/><circle class="k" cx="540" cy="1240" r="13"/>
+    <circle class="l" cx="710" cy="1240" r="45"/><circle class="k" cx="710" cy="1240" r="13"/>
+  </g>
+
+  <g id="p-vagon3">
+    <path class="m" d="M430 1180h40"/>
+    <rect class="l" x="112" y="950" width="92" height="110" rx="8"/><path class="m" d="M158 950v110M112 1005h92"/>
+    <rect class="l" x="214" y="950" width="92" height="110" rx="8"/><path class="m" d="M260 950v110M214 1005h92"/>
+    <rect class="l" x="316" y="950" width="92" height="110" rx="8"/><path class="m" d="M362 950v110M316 1005h92"/>
+    <rect class="l" x="100" y="1060" width="330" height="150" rx="16"/>
+    <text class="n" x="265" y="1180" font-size="110">3</text>
+    <circle class="l" cx="170" cy="1240" r="45"/><circle class="k" cx="170" cy="1240" r="13"/>
+    <circle class="l" cx="360" cy="1240" r="45"/><circle class="k" cx="360" cy="1240" r="13"/>
+  </g>
+</svg>

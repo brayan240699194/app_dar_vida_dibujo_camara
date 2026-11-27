@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1b4b" />
+  <!-- Siempre la versión más reciente (los celulares guardaban la app vieja en caché) -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Imprime, colorea y da vida a tus láminas con realidad aumentada." />
+  <title>Lámina Viva</title>
+
+  <!-- CSS ya compilado (Tailwind CLI): nada se procesa en el navegador -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="css/app.css?v=10" />
+  <link rel="stylesheet" href="css/styles.css?v=12" />
+
+  <!-- Precarga del motor AR mientras el usuario navega por la biblioteca -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/controller-mGt1s8dJ.js" crossorigin />
+
+  <script async src="https://cdn.jsdelivr.net/npm/es-module-shims@1.8.2/dist/es-module-shims.js" crossorigin></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+    }
+  }
+  </script>
+</head>
+
+<body class="app-bg text-white antialiased select-none">
+  <div class="bg-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <!-- ========================= INICIO: todas las láminas ========================= -->
+  <section id="screen-home" class="app-screen" data-screen="inicio">
+    <header class="home-head">
+      <div class="home-brand">
+        <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="w-12 h-12">
+          <g transform="rotate(-8 44 56)">
+            <rect x="16" y="26" width="52" height="62" rx="7" fill="#fff8e7" stroke="#1e1b4b" stroke-width="3.5"/>
+            <path d="M42 46l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="none" stroke="#1e1b4b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M24 80h20" stroke="#1e1b4b" stroke-width="2.5" stroke-linecap="round" opacity=".35"/>
+          </g>
+          <path d="M72 10l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ec4899" transform="translate(2 3)"/>
+          <path d="M72 10l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fbbf24" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M60 46c-4 6-10 9-16 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <g transform="rotate(40 80 74)"><rect x="74" y="56" width="11" height="32" rx="3" fill="#8b5cf6" stroke="#1e1b4b" stroke-width="3"/><path d="M74 88l5.5 10 5.5-10z" fill="#fff8e7" stroke="#1e1b4b" stroke-width="3" stroke-linejoin="round"/></g>
+          <path d="M14 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
+        </svg>
+      </div>
+        <h1>Lámina <span>Viva</span></h1>
+      </div>
+      <button class="round-btn" data-open="help" aria-label="Ayuda">?</button>
+    </header>
+
+    <div class="home-body">
+      <!-- Lo más importante, primero y grande: dar vida a la lámina que ya está coloreada -->
+      <section class="hero">
+        <p class="hero-kicker">✨ Realidad aumentada para colorear</p>
+        <h2 class="hero-title">¡Tus dibujos <span>cobran vida</span>!</h2>
+        <button class="scan-cta" data-scan>
+          <span class="scan-cta-icon" aria-hidden="true">📷</span>
+          <span class="scan-cta-text"><b>¡Dar vida a mi lámina!</b><small>Ya la tengo impresa y coloreada</small></span>
+          <span class="scan-cta-arrow" aria-hidden="true">➜</span>
+        </button>
+        <ol class="steps-strip">
+          <li><span>🖨️</span><b>Imprime</b></li>
+          <li><span>🖍️</span><b>Colorea</b></li>
+          <li><span>📱</span><b>¡Escanea!</b></li>
+        </ol>
+      </section>
+
+      <section id="recent-wrap" class="hidden">
+        <h2 class="home-h">Seguir jugando</h2>
+        <div id="recent-row" class="recent-row"></div>
+      </section>
+
+      <h2 class="home-h">Elige una lámina para imprimir</h2>
+      <div id="cat-chips" class="chips-row"></div>
+      <div id="sheet-grid" class="sheet-grid"></div>
+    </div>
+  </section>
+
+  <!-- ========================= CÁMARA (AR) ========================= -->
+  <section id="screen-ar" class="hidden" data-screen="camara">
+    <div id="ar-container"></div>
+    <div id="hotspot-layer" class="pointer-events-none"></div>
+
+    <!-- Carga con contexto: qué pasa, cuánto falta y un consejo útil -->
+    <div id="screen-loading" class="ar-overlay hidden px-8 text-center">
+      <svg viewBox="0 0 120 120" class="loader-ill" aria-hidden="true">
+        <rect x="22" y="26" width="64" height="80" rx="8" fill="#fff8e7" stroke="#1e1b4b" stroke-width="4" transform="rotate(-6 54 66)"/>
+        <path class="loader-draw" d="M54 46l6 13 14 1.5-10.5 9.5 3 14-12.5-7-12.5 7 3-14L34 60.5 48 59z" fill="none" stroke="#ec4899" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        <g class="loader-crayon"><rect x="84" y="20" width="12" height="40" rx="3" fill="#8b5cf6" stroke="#1e1b4b" stroke-width="3.5"/><path d="M84 60l6 12 6-12z" fill="#fff8e7" stroke="#1e1b4b" stroke-width="3.5" stroke-linejoin="round"/></g>
+      </svg>
+      <p id="loading-text" class="mt-5 text-lg font-bold text-white">Abriendo la cámara…</p>
+      <div class="loader-bar"><div id="loading-bar"></div></div>
+      <p class="mt-4 text-xs text-indigo-100/70 max-w-xs">💡 Pon la lámina sobre una mesa con buena luz y encuádrala completa.</p>
+    </div>
+    <div id="screen-error" class="ar-overlay hidden px-6 text-center">
+      <svg viewBox="0 0 120 100" class="w-32 h-28 mb-3" aria-hidden="true">
+        <ellipse cx="60" cy="92" rx="38" ry="5" fill="#000" opacity=".25"/>
+        <rect x="18" y="26" width="84" height="58" rx="12" fill="#a78bfa" stroke="#1e1b4b" stroke-width="4"/>
+        <rect x="42" y="16" width="30" height="14" rx="5" fill="#8b5cf6" stroke="#1e1b4b" stroke-width="4"/>
+        <circle cx="60" cy="55" r="19" fill="#fff8e7" stroke="#1e1b4b" stroke-width="4"/>
+        <path d="M50 55q10 7 20 0" fill="none" stroke="#1e1b4b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M86 18l3-8m6 11l7-5m-5 13l8 1" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <text x="96" y="46" font-size="14" font-weight="900" fill="#1e1b4b" font-family="Arial Black, sans-serif">z</text>
+      </svg>
+      <h2 class="text-xl font-black">¡Ups! La cámara se quedó dormida</h2>
+      <p id="error-text" class="mt-3 text-indigo-100/85 max-w-sm text-sm"></p>
+      <div class="mt-6 flex gap-3">
+        <button id="btn-retry" class="rounded-2xl bg-indigo-500 px-6 py-3 font-semibold">Reintentar</button>
+        <button class="rounded-2xl bg-white/15 px-6 py-3 font-semibold" data-back>Volver</button>
+      </div>
+    </div>
+
+    <section id="hud" class="hidden">
+      <header class="hud-top flex items-center gap-2 px-3">
+        <button class="icon-btn glass" data-back aria-label="Salir de la cámara">✕</button>
+        <p id="hud-title" class="glass rounded-2xl px-3 py-2 font-bold truncate text-sm">Lámina</p>
+        <button id="btn-music" class="icon-btn glass music-btn" aria-pressed="false" aria-label="Música de fondo"><span class="music-on">🎵</span><span class="music-off">🔇</span></button>
+      </header>
+
+      <div id="scan-guide" class="scan-guide">
+        <div class="scan-frame"><span></span><span></span><span></span><span></span><i class="scan-line"></i></div>
+        <p class="mt-4 glass rounded-full px-4 py-2 text-sm">Encuadra toda tu lámina y mantén quieto el celular</p>
+        <!-- Qué lámina espera la cámara (y cómo cambiarla) -->
+        <div class="scan-target glass">
+          <img id="scan-thumb" alt="" />
+          <div class="min-w-0 flex-1 text-left">
+            <p class="text-[11px] text-indigo-100/80">La cámara está buscando:</p>
+            <p id="scan-name" class="font-bold truncate">Lámina</p>
+          </div>
+          <button id="scan-change" class="scan-change">Cambiar</button>
+        </div>
+      </div>
+
+      <!-- Captura de colores en curso (primera vez y al tocar 🎨) -->
+      <div id="color-status" class="color-status" role="status" aria-live="polite">
+        <span class="cs-swatches" aria-hidden="true"><i></i><i></i><i></i></span>
+        <b>Leyendo tus colores… ¡quieto!</b>
+      </div>
+
+      <div id="game-hud" class="game-hud hidden">
+        <span class="pill">🍯 <b id="game-score">0</b></span>
+        <span class="pill">⏱️ <b id="game-time">30</b></span>
+      </div>
+      <button id="btn-reset-view" class="reset-view glass hidden">↺ Tamaño original</button>
+      <p id="captions" class="captions hidden"></p>
+      <div id="action-bar" class="anim-bar hidden"></div>
+
+      <nav class="hud-bottom px-3">
+        <div class="glass dock">
+          <button id="btn-actions" class="tool-btn" disabled><span class="tool-ico">🎬</span><span>Jugar</span></button>
+          <button id="btn-quiz" class="tool-btn" disabled><span class="tool-ico">🧠</span><span>Reto</span></button>
+          <button id="btn-capture" class="capture-btn" disabled aria-label="Pasar mis colores al 3D"><span class="text-3xl">🎨</span></button>
+          <button id="btn-info" class="tool-btn" aria-pressed="false"><span class="tool-ico">📖</span><span>Aprender</span></button>
+          <button id="btn-photo" class="tool-btn"><span class="tool-ico">📸</span><span>Foto</span></button>
+        </div>
+        <p class="capture-hint">Tus colores pasan solos al 3D · toca 🎨 para hacerlo ya</p>
+      </nav>
+
+      <aside id="info-sheet" class="info-sheet" aria-hidden="true">
+        <button id="info-handle" class="info-handle" aria-label="Cerrar"><span></span></button>
+        <div class="info-body">
+          <p class="info-kicker">📖 Aprender</p>
+          <h3 id="info-title" class="info-title"></h3>
+          <div class="learn-row">
+            <button id="btn-audio" class="learn-btn" disabled><span>🔊</span><b>Escuchar</b></button>
+            <button id="btn-labels" class="learn-btn" aria-pressed="false"><span>🏷️</span><b>Ver nombres en 3D</b></button>
+          </div>
+          <div id="info-cards" class="info-cards"></div>
+        </div>
+      </aside>
+    </section>
+  </section>
+
+  <!-- ========================= VISOR DE LÁMINA ========================= -->
+  <div id="viewer" class="modal hidden">
+    <div class="modal-card">
+      <button class="modal-x" data-close aria-label="Cerrar">✕</button>
+      <h3 id="viewer-title" class="text-2xl font-black text-center"></h3>
+      <p id="viewer-desc" class="mt-1 text-center text-sm text-indigo-100/90"></p>
+      <img id="viewer-img" class="mt-4 w-full rounded-xl bg-white shadow-xl" alt="Lámina para colorear" />
+      <div class="viewer-steps">
+        <a id="viewer-print" class="step-btn print" href="#" target="_blank" rel="noopener"><span>1</span>🖨️ Imprimir y colorear</a>
+        <button id="viewer-play" class="step-btn play"><span>2</span>📷 ¡Darle vida!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= ELEGIR LÁMINA PARA LA CÁMARA ========================= -->
+  <div id="picker" class="modal hidden">
+    <div class="modal-card">
+      <h3 class="text-2xl font-black text-center">¿Qué lámina vas a escanear?</h3>
+      <p class="mt-1 text-center text-sm text-indigo-100/80">Elige la misma que tienes impresa</p>
+      <div id="picker-grid" class="mt-4 grid grid-cols-3 gap-3"></div>
+      <button class="mt-4 w-full rounded-2xl bg-white/15 py-3 font-bold" data-close>Cancelar</button>
+    </div>
+  </div>
+
+  <div id="help" class="modal hidden">
+    <div class="modal-card text-sm leading-relaxed">
+      <h3 class="text-2xl font-black">¿Cómo se juega?</h3>
+      <ol class="mt-3 space-y-2 list-decimal pl-5">
+        <li>Toca una lámina e <b>imprímela</b>.</li>
+        <li><b>Coloréala</b> con crayones, lápices o marcadores.</li>
+        <li>Toca <b>«¡Dar vida a mi lámina!»</b> y apunta a la hoja entera, con buena luz.</li>
+        <li>Tus colores pasan solos al 3D (o toca 🎨). ¡Toca a los personajes para que hablen y se muevan!</li>
+      </ol>
+      <p class="mt-3 text-indigo-100/80">¿No aparece nada? Acércate un poco, evita reflejos y busca buena luz.</p>
+      <button class="launch-btn mt-5 w-full" data-close>¡Entendido!</button>
+    </div>
+  </div>
+
+  <!-- ========================= RETO / FOTO ========================= -->
+  <div id="quiz-modal" class="modal hidden quiz-modal">
+    <div id="quiz-card" class="quiz-card pop-in" role="dialog" aria-modal="true" aria-labelledby="quiz-question">
+      <div class="quiz-top">
+        <span class="quiz-badge">🧠 Reto</span>
+        <p id="quiz-progress" class="quiz-progress"></p>
+        <span id="quiz-score" class="quiz-score">⭐ 0</span>
+        <button id="quiz-close" class="quiz-x" aria-label="Cerrar el reto">✕</button>
+      </div>
+      <div id="quiz-dots" class="quiz-dots" aria-hidden="true"></div>
+      <div class="quiz-q-row">
+        <h3 id="quiz-question" class="quiz-question"></h3>
+        <button id="quiz-say" class="quiz-say" aria-label="Escuchar la pregunta otra vez">🔊</button>
+      </div>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-feedback" class="quiz-feedback" aria-live="polite"></p>
+      <div class="quiz-actions">
+        <button id="quiz-retry" class="quiz-ghost hidden">↻ Otra vez</button>
+        <button id="quiz-next" class="quiz-next hidden"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photo-modal" class="modal hidden bg-black/90">
+    <div class="flex flex-col items-center w-full">
+      <img id="photo-preview" alt="Captura de realidad aumentada" class="max-h-[65dvh] rounded-2xl shadow-2xl border border-white/20" />
+      <p class="mt-3 text-xs text-slate-300 text-center">Si no se descarga, mantén presionada la imagen y elige «Guardar imagen».</p>
+      <div class="mt-4 flex gap-3">
+        <button id="btn-photo-share" class="rounded-2xl bg-indigo-500 px-5 py-3 font-semibold">Guardar / Compartir</button>
+        <button id="btn-photo-close" class="rounded-2xl bg-white/15 px-5 py-3 font-semibold">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash" class="flash"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js?v=11"></script>
+</body>
+</html>

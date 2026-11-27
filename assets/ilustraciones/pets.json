@@ -1,0 +1,88 @@
+{
+ "title": "My Pets",
+ "subtitle": "Color the dog, the cat and the bird",
+ "subject": "Inglés",
+ "grade": "1.º – 4.º",
+ "lang": "en-US",
+ "desc": "Dog, cat y bird: vocabulario de mascotas en inglés, con voz en inglés.",
+ "intro": "Pets are animals that live with us. This is a dog, this is a cat and this is a bird. Can you say them in English?",
+ "chars": {
+  "p-dog": {
+   "name": "Dog",
+   "say": "Woof woof! I am a dog. A dog is a happy pet.",
+   "solid": "card",
+   "anim": "bounce",
+   "model": "assets/models/pets/dog.glb",
+   "motion": "walk",
+   "walkSpeed": 0.07
+  },
+  "p-cat": {
+   "name": "Cat",
+   "say": "Meow! I am a cat. I like to sleep and play.",
+   "solid": "card",
+   "anim": "sway",
+   "model": "assets/models/pets/cat.glb",
+   "motion": "walk",
+   "walkSpeed": 0.045
+  },
+  "p-bird": {
+   "name": "Bird",
+   "say": "Tweet tweet! I am a bird. I can fly and sing.",
+   "solid": "card",
+   "anim": "float",
+   "model": "assets/models/pets/bird.glb",
+   "motion": "fly",
+   "facing": "right",
+   "walkSpeed": 0.06
+  }
+ },
+ "facts": [
+  {
+   "icon": "🐶",
+   "title": "Dog · Perro",
+   "text": "Dog = perro. «The dog is my friend»: el perro es mi amigo."
+  },
+  {
+   "icon": "🐱",
+   "title": "Cat · Gato",
+   "text": "Cat = gato. Los gatos duermen ¡hasta 15 horas al día!"
+  },
+  {
+   "icon": "🐦",
+   "title": "Bird · Pájaro",
+   "text": "Bird = pájaro. «The bird can fly»: el pájaro puede volar."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "How do you say «perro» in English?",
+   "options": [
+    "Cat",
+    "Dog",
+    "Bird"
+   ],
+   "answer": 1,
+   "explain": "Perro = dog."
+  },
+  {
+   "q": "Which pet can fly? (¿Cuál puede volar?)",
+   "options": [
+    "The bird",
+    "The cat",
+    "The dog"
+   ],
+   "answer": 0,
+   "explain": "The bird can fly."
+  },
+  {
+   "q": "What does a cat say?",
+   "options": [
+    "Woof",
+    "Tweet",
+    "Meow"
+   ],
+   "answer": 2,
+   "explain": "A cat says «meow»."
+  }
+ ]
+}

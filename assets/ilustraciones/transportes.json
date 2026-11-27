@@ -1,0 +1,87 @@
+{
+ "title": "Medios de transporte",
+ "subtitle": "Por aire, por tierra y por agua",
+ "subject": "Ciencias Sociales",
+ "grade": "1.º – 3.º",
+ "desc": "El avión, el bus y el barco: cómo viajan las personas por aire, tierra y agua.",
+ "intro": "Los medios de transporte nos llevan de un lugar a otro. El avión viaja por el aire, el bus por la tierra y el barco por el agua.",
+ "chars": {
+  "p-avion": {
+   "name": "Avión",
+   "say": "¡Fiuuu! Soy el avión. Vuelo por el aire y llego lejísimos.",
+   "solid": "card",
+   "anim": "float",
+   "model": "assets/models/transportes/avion.glb",
+   "motion": "fly",
+   "height": 0.06,
+   "walkSpeed": 0.12,
+   "facing": "right"
+  },
+  "p-bus": {
+   "name": "Bus",
+   "say": "Soy el bus. Llevo a muchas personas por la ciudad. ¡Ponte el cinturón!",
+   "solid": "card",
+   "anim": "drive",
+   "model": "assets/models/transportes/bus.glb",
+   "motion": "drive",
+   "walkSpeed": 0.1,
+   "facing": "right"
+  },
+  "p-barco": {
+   "name": "Barco",
+   "say": "Soy el barco. Navego por ríos y mares.",
+   "solid": "card",
+   "anim": "sway",
+   "model": "assets/models/transportes/barco.glb",
+   "motion": "swim",
+   "height": 0.015,
+   "walkSpeed": 0.05,
+   "facing": "right"
+  }
+ },
+ "facts": [
+  {
+   "icon": "✈️",
+   "title": "Aire, tierra y agua",
+   "text": "Los transportes se agrupan según por dónde viajan: aéreos, terrestres y acuáticos."
+  },
+  {
+   "icon": "🚌",
+   "title": "Transporte público",
+   "text": "El bus lleva a muchas personas a la vez: así hay menos tráfico y menos contaminación."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué transporte viaja por el aire?",
+   "options": [
+    "El barco",
+    "El avión",
+    "El bus"
+   ],
+   "answer": 1,
+   "explain": "El avión vuela por el aire."
+  },
+  {
+   "q": "¿Por dónde navega el barco?",
+   "options": [
+    "Por el agua",
+    "Por la carretera",
+    "Por el cielo"
+   ],
+   "answer": 0,
+   "explain": "El barco va por ríos y mares."
+  },
+  {
+   "q": "¿Cuál es un transporte terrestre?",
+   "options": [
+    "El avión",
+    "El barco",
+    "El bus"
+   ],
+   "answer": 2,
+   "explain": "El bus va por tierra."
+  }
+ ],
+ "lang": "es-ES"
+}

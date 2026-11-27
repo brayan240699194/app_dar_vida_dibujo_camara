@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <style>
+    .l{fill:#fff;stroke:#000;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+    .m{fill:none;stroke:#000;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .k{fill:#000}.w{fill:#fff}
+    .t{font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle;fill:#000}
+  </style>
+  <g id="fondo">
+    <path class="m" d="M120 1170l-14 32M190 1180l-14 32M260 1172l-14 32M150 1240l-14 32M225 1250l-14 32M1010 1170l-14 32M1080 1180l-14 32M1150 1172l-14 32M1040 1240l-14 32M1115 1250l-14 32"/>
+    <path class="l" d="M0 1330Q200 1250 420 1320T840 1310T1240 1290V1754H0Z"/>
+    <g class="m">
+      <g transform="translate(150 1420)"><circle r="14"/><circle cx="0" cy="-26" r="13"/><circle cx="25" cy="-8" r="13"/><circle cx="15" cy="22" r="13"/><circle cx="-15" cy="22" r="13"/><circle cx="-25" cy="-8" r="13"/></g>
+      <g transform="translate(560 1450)"><circle r="12"/><circle cx="0" cy="-22" r="11"/><circle cx="21" cy="-7" r="11"/><circle cx="13" cy="19" r="11"/><circle cx="-13" cy="19" r="11"/><circle cx="-21" cy="-7" r="11"/></g>
+      <g transform="translate(1060 1410)"><circle r="14"/><circle cx="0" cy="-26" r="13"/><circle cx="25" cy="-8" r="13"/><circle cx="15" cy="22" r="13"/><circle cx="-15" cy="22" r="13"/><circle cx="-25" cy="-8" r="13"/></g>
+    </g>
+    <text class="t" x="620" y="1560" font-size="40">Rojo · Naranja · Amarillo · Verde · Azul · Morado</text>
+    <text class="t" x="620" y="1640" font-size="46">Rojo + Amarillo = ________</text>
+    <text class="t" x="620" y="1710" font-size="46">Azul + Amarillo = ________</text>
+  </g>
+
+  <g id="p-arcoiris">
+    <path class="l" d="M100 1000A520 520 0 0 1 1140 1000H1090A470 470 0 0 0 150 1000Z"/>
+    <path class="l" d="M150 1000A470 470 0 0 1 1090 1000H1040A420 420 0 0 0 200 1000Z"/>
+    <path class="l" d="M200 1000A420 420 0 0 1 1040 1000H990A370 370 0 0 0 250 1000Z"/>
+    <path class="l" d="M250 1000A370 370 0 0 1 990 1000H940A320 320 0 0 0 300 1000Z"/>
+    <path class="l" d="M300 1000A320 320 0 0 1 940 1000H890A270 270 0 0 0 350 1000Z"/>
+    <path class="l" d="M350 1000A270 270 0 0 1 890 1000H840A220 220 0 0 0 400 1000Z"/>
+  </g>
+
+  <g id="p-sol">
+    <path class="l" d="M596 165L620 120L644 165ZM677 178L726 164L712 213ZM725 246L770 270L725 294ZM712 327L726 376L677 362ZM644 375L620 420L596 375ZM563 362L514 376L528 327ZM515 294L470 270L515 246ZM528 213L514 164L563 178Z"/>
+    <circle class="l" cx="620" cy="270" r="95"/>
+    <circle class="k" cx="588" cy="252" r="13"/><circle class="w" cx="593" cy="246" r="5"/>
+    <circle class="k" cx="652" cy="252" r="13"/><circle class="w" cx="657" cy="246" r="5"/>
+    <path class="m" d="M580 298q40 34 80 0"/>
+    <circle class="l" cx="565" cy="295" r="12"/><circle class="l" cx="675" cy="295" r="12"/>
+  </g>
+
+  <g id="p-nube1">
+    <path class="l" d="M40 1110a70 70 0 0 1 70-110a100 100 0 0 1 180-10a75 75 0 0 1 90 120z"/>
+    <circle class="k" cx="185" cy="1060" r="10"/><circle class="k" cx="245" cy="1060" r="10"/><path class="m" d="M195 1085q20 14 40 0"/>
+  </g>
+  <g id="p-nube2">
+    <path class="l" d="M860 1110a70 70 0 0 1 70-110a100 100 0 0 1 180-10a75 75 0 0 1 90 120z"/>
+    <circle class="k" cx="1005" cy="1060" r="10"/><circle class="k" cx="1065" cy="1060" r="10"/><path class="m" d="M1015 1085q20 14 40 0"/>
+  </g>
+</svg>

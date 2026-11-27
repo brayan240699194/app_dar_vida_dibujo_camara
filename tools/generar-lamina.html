@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Generador de láminas</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f1f5f9; color: #0f172a; }
+    main { max-width: 980px; margin: 0 auto; padding: 24px 16px; display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 320px; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+    canvas { width: 100%; height: auto; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.12); border-radius: 6px; }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    p { font-size: 14px; line-height: 1.5; color: #334155; }
+    select, button { width: 100%; padding: 12px; margin: 6px 0; border-radius: 10px; font-weight: 700; font-size: 14px; }
+    button { border: 0; cursor: pointer; background: #4f46e5; color: #fff; }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    button:disabled { opacity: .5; cursor: wait; }
+    progress { width: 100%; height: 10px; }
+    #log { font-size: 12px; color: #475569; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+<main>
+  <canvas id="preview"></canvas>
+  <aside>
+    <h1>Generador de láminas</h1>
+    <select id="sheet"></select>
+    <p>Cada lámina se dibuja desde <code>js/experiences/&lt;id&gt;/sheet.js</code>, el mismo archivo que construye su modelo 3D.</p>
+    <button id="dl-print">⬇ PNG para imprimir (A4 300 dpi)</button>
+    <button id="dl-target" class="secondary">⬇ PNG de referencia</button>
+    <button id="compile">⚙ Compilar y descargar .mind</button>
+    <progress id="prog" max="100" value="0"></progress>
+    <p id="log"></p>
+    <p>Automatizado: <code>node tools/compilar-lamina.mjs</code> genera todo en <code>assets/targets/</code>.</p>
+  </aside>
+</main>
+
+<script type="module">
+  const SHEET_IDS = ['mariposa', 'sistema-solar', 'figuras', 'contemos', 'vocales', 'comunidad', 'fruits', 'mandala'];
+  // 1000 px: tamaño recomendado por MindAR (marcador liviano y detección rápida)
+  const TARGET_W = 1000, PRINT_W = 2480;
+  const sel = document.getElementById('sheet');
+  sel.innerHTML = SHEET_IDS.map((id) => `<option>${id}</option>`).join('');
+  sel.value = new URLSearchParams(location.search).get('l') || 'mariposa';
+
+  const load = (id) => import(`../js/experiences/${id}/sheet.js`);
+  const render = (mod, w) => {
+    const c = document.createElement('canvas');
+    c.width = w; c.height = Math.round(w * mod.ASPECT);
+    mod.drawSheet(c.getContext('2d'), w);
+    return c;
+  };
+  const log = (m) => { document.getElementById('log').textContent = m; };
+  async function preview() {
+    const mod = await load(sel.value);
+    const p = document.getElementById('preview');
+    p.width = 900; p.height = Math.round(900 * mod.ASPECT);
+    mod.drawSheet(p.getContext('2d'), 900);
+  }
+  sel.onchange = preview;
+  await preview();
+
+  const toBlob = (c, type = 'image/png', q) => new Promise((r) => c.toBlob(r, type, q));
+  const download = (blob, name) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  const toBase64 = async (blob) => {
+    const buf = new Uint8Array(await blob.arrayBuffer());
+    let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+  /** Compilador oficial de MindAR (100 % en el navegador). */
+  async function compileMind(canvas, onProgress) {
+    const { Compiler } = await import('https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js');
+    const img = new Image();
+    img.src = canvas.toDataURL('image/png');
+    await img.decode();
+    const compiler = new Compiler();
+    const data = await compiler.compileImageTargets([img], (p) => onProgress?.(p));
+    // puntaje de reconocimiento (igual que tools/crear-lamina.html): ≥ 2700 muy buena, ≥ 1800 aceptable
+    let points = 0;
+    for (const lvl of (data?.[0] || compiler.data?.[0])?.matchingData || []) points += (lvl.maximaPoints?.length || 0) + (lvl.minimaPoints?.length || 0);
+    const blob = new Blob([await compiler.exportData()], { type: 'application/octet-stream' });
+    blob.points = points;
+    return blob;
+  }
+
+  document.getElementById('dl-print').onclick = async () => download(await toBlob(render(await load(sel.value), PRINT_W)), `${sel.value}-impresion.png`);
+  document.getElementById('dl-target').onclick = async () => download(await toBlob(render(await load(sel.value), TARGET_W)), `${sel.value}.png`);
+  document.getElementById('compile').onclick = async (e) => {
+    e.target.disabled = true;
+    try {
+      log('Compilando… (1–2 minutos)');
+      const blob = await compileMind(render(await load(sel.value), TARGET_W), (p) => { document.getElementById('prog').value = p; });
+      download(blob, `${sel.value}.mind`);
+      log(`Listo: ${sel.value}.mind (${(blob.size / 1024).toFixed(0)} KB)`);
+    } catch (err) { log('Error: ' + err.message); console.error(err); }
+    e.target.disabled = false;
+  };
+
+  // API para la automatización (tools/compilar-lamina.mjs)
+  window.SHEET_IDS = SHEET_IDS;
+  window.generateAll = async (id) => {
+    const mod = await load(id);
+    const target = render(mod, TARGET_W);
+    const mind = await compileMind(target, (p) => { window.__progress = p; });
+    return {
+      target: await toBase64(await toBlob(target)),
+      print: await toBase64(await toBlob(render(mod, PRINT_W))),
+      preview: await toBase64(await toBlob(render(mod, 1000), 'image/webp', 0.85)),
+      thumb: await toBase64(await toBlob(render(mod, 360), 'image/webp', 0.8)),
+      mind: await toBase64(mind),
+      points: mind.points,
+    };
+  };
+  window.__ready = true;
+</script>
+</body>
+</html>

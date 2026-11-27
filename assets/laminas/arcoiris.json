@@ -1,0 +1,828 @@
+{
+ "id": "arcoiris",
+ "fromImage": true,
+ "version": 1,
+ "title": "Los colores del arcoíris",
+ "sheetTitle": "LOS COLORES DEL ARCOÍRIS",
+ "subtitle": "Colorea cada franja con su color",
+ "lang": "es-ES",
+ "greeting": "¡Hola! Toca a los personajes para escucharlos.",
+ "intro": "El arcoíris aparece cuando la luz del sol atraviesa las gotas de lluvia. Sus colores siempre van en el mismo orden: rojo, naranja, amarillo, verde, azul y morado.",
+ "items": [
+  {
+   "id": "p0",
+   "label": "Arcoíris",
+   "pts": [
+    [
+     0.4771,
+     0.5227
+    ],
+    [
+     0.5348,
+     0.5238
+    ],
+    [
+     0.5675,
+     0.5292
+    ],
+    [
+     0.6002,
+     0.5379
+    ],
+    [
+     0.6306,
+     0.5499
+    ],
+    [
+     0.6568,
+     0.563
+    ],
+    [
+     0.6992,
+     0.5913
+    ],
+    [
+     0.7428,
+     0.6326
+    ],
+    [
+     0.7765,
+     0.6784
+    ],
+    [
+     0.8027,
+     0.7317
+    ],
+    [
+     0.8168,
+     0.7796
+    ],
+    [
+     0.8233,
+     0.8341
+    ],
+    [
+     0.8233,
+     0.846
+    ],
+    [
+     0.8201,
+     0.8504
+    ],
+    [
+     0.6339,
+     0.8504
+    ],
+    [
+     0.6306,
+     0.8471
+    ],
+    [
+     0.6285,
+     0.8199
+    ],
+    [
+     0.6219,
+     0.7981
+    ],
+    [
+     0.6121,
+     0.7774
+    ],
+    [
+     0.6002,
+     0.7611
+    ],
+    [
+     0.5838,
+     0.7448
+    ],
+    [
+     0.5686,
+     0.7339
+    ],
+    [
+     0.549,
+     0.7241
+    ],
+    [
+     0.5229,
+     0.7165
+    ],
+    [
+     0.4848,
+     0.7154
+    ],
+    [
+     0.4662,
+     0.7187
+    ],
+    [
+     0.4379,
+     0.7295
+    ],
+    [
+     0.4151,
+     0.7448
+    ],
+    [
+     0.3944,
+     0.7666
+    ],
+    [
+     0.3792,
+     0.7927
+    ],
+    [
+     0.3704,
+     0.8199
+    ],
+    [
+     0.3683,
+     0.8471
+    ],
+    [
+     0.365,
+     0.8504
+    ],
+    [
+     0.1799,
+     0.8504
+    ],
+    [
+     0.1756,
+     0.846
+    ],
+    [
+     0.1799,
+     0.7916
+    ],
+    [
+     0.1865,
+     0.7622
+    ],
+    [
+     0.1962,
+     0.7317
+    ],
+    [
+     0.2224,
+     0.6784
+    ],
+    [
+     0.2561,
+     0.6326
+    ],
+    [
+     0.2855,
+     0.6033
+    ],
+    [
+     0.3127,
+     0.5815
+    ],
+    [
+     0.3421,
+     0.563
+    ],
+    [
+     0.3683,
+     0.5499
+    ],
+    [
+     0.4173,
+     0.5325
+    ],
+    [
+     0.4488,
+     0.526
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "range": 0.12,
+   "say": "¡Soy el arcoíris! Rojo, naranja, amarillo, verde, azul y morado.",
+   "card": "c0",
+   "model": "assets/models/arcoiris/arcoiris.glb",
+   "motion": "stay"
+  },
+  {
+   "id": "p1",
+   "label": "Sol",
+   "pts": [
+    [
+     0.4989,
+     0.3006
+    ],
+    [
+     0.5054,
+     0.3071
+    ],
+    [
+     0.5185,
+     0.3322
+    ],
+    [
+     0.5152,
+     0.3365
+    ],
+    [
+     0.5294,
+     0.343
+    ],
+    [
+     0.5338,
+     0.3365
+    ],
+    [
+     0.5653,
+     0.3278
+    ],
+    [
+     0.5686,
+     0.3311
+    ],
+    [
+     0.5686,
+     0.3343
+    ],
+    [
+     0.5621,
+     0.3572
+    ],
+    [
+     0.5599,
+     0.3637
+    ],
+    [
+     0.5533,
+     0.367
+    ],
+    [
+     0.5599,
+     0.3801
+    ],
+    [
+     0.5653,
+     0.379
+    ],
+    [
+     0.5958,
+     0.3964
+    ],
+    [
+     0.5925,
+     0.4018
+    ],
+    [
+     0.5762,
+     0.4105
+    ],
+    [
+     0.5653,
+     0.416
+    ],
+    [
+     0.561,
+     0.4138
+    ],
+    [
+     0.5544,
+     0.4258
+    ],
+    [
+     0.561,
+     0.4334
+    ],
+    [
+     0.5686,
+     0.4639
+    ],
+    [
+     0.5664,
+     0.4661
+    ],
+    [
+     0.561,
+     0.4661
+    ],
+    [
+     0.5381,
+     0.4595
+    ],
+    [
+     0.5327,
+     0.4574
+    ],
+    [
+     0.5294,
+     0.4519
+    ],
+    [
+     0.5185,
+     0.4563
+    ],
+    [
+     0.5163,
+     0.4585
+    ],
+    [
+     0.5185,
+     0.4628
+    ],
+    [
+     0.5033,
+     0.4911
+    ],
+    [
+     0.5,
+     0.4933
+    ],
+    [
+     0.4956,
+     0.4911
+    ],
+    [
+     0.4826,
+     0.4672
+    ],
+    [
+     0.4804,
+     0.4628
+    ],
+    [
+     0.4826,
+     0.4585
+    ],
+    [
+     0.4804,
+     0.4563
+    ],
+    [
+     0.4695,
+     0.4519
+    ],
+    [
+     0.4641,
+     0.4585
+    ],
+    [
+     0.4325,
+     0.4661
+    ],
+    [
+     0.4303,
+     0.4606
+    ],
+    [
+     0.4379,
+     0.4334
+    ],
+    [
+     0.4445,
+     0.4258
+    ],
+    [
+     0.4379,
+     0.4138
+    ],
+    [
+     0.4336,
+     0.416
+    ],
+    [
+     0.4031,
+     0.3986
+    ],
+    [
+     0.4064,
+     0.3931
+    ],
+    [
+     0.4183,
+     0.3866
+    ],
+    [
+     0.4336,
+     0.379
+    ],
+    [
+     0.4379,
+     0.3812
+    ],
+    [
+     0.4456,
+     0.367
+    ],
+    [
+     0.439,
+     0.3637
+    ],
+    [
+     0.4303,
+     0.3311
+    ],
+    [
+     0.4347,
+     0.3278
+    ],
+    [
+     0.4652,
+     0.3365
+    ],
+    [
+     0.4695,
+     0.343
+    ],
+    [
+     0.4826,
+     0.3376
+    ],
+    [
+     0.4837,
+     0.3365
+    ],
+    [
+     0.4804,
+     0.3322
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "anim": "spin",
+   "range": 0.12,
+   "say": "¡Hola! Cuando brillo después de la lluvia, aparece el arcoíris.",
+   "card": "c1",
+   "model": "assets/models/arcoiris/sol.glb",
+   "motion": "fly",
+   "walkSpeed": 0.025,
+   "height": 0.22,
+   "turn": false
+  },
+  {
+   "id": "p2",
+   "label": "Nube",
+   "pts": [
+    [
+     0.2398,
+     0.8036
+    ],
+    [
+     0.2594,
+     0.8058
+    ],
+    [
+     0.2768,
+     0.8134
+    ],
+    [
+     0.2844,
+     0.8188
+    ],
+    [
+     0.2975,
+     0.8341
+    ],
+    [
+     0.3193,
+     0.8264
+    ],
+    [
+     0.3302,
+     0.8264
+    ],
+    [
+     0.3421,
+     0.8297
+    ],
+    [
+     0.3508,
+     0.8341
+    ],
+    [
+     0.3639,
+     0.846
+    ],
+    [
+     0.3737,
+     0.8656
+    ],
+    [
+     0.3748,
+     0.8798
+    ],
+    [
+     0.3715,
+     0.8939
+    ],
+    [
+     0.365,
+     0.9059
+    ],
+    [
+     0.3519,
+     0.9179
+    ],
+    [
+     0.2659,
+     0.9179
+    ],
+    [
+     0.1429,
+     0.9179
+    ],
+    [
+     0.1353,
+     0.9092
+    ],
+    [
+     0.1309,
+     0.8961
+    ],
+    [
+     0.1309,
+     0.8809
+    ],
+    [
+     0.1331,
+     0.8722
+    ],
+    [
+     0.1375,
+     0.8635
+    ],
+    [
+     0.1483,
+     0.8515
+    ],
+    [
+     0.1679,
+     0.8417
+    ],
+    [
+     0.1832,
+     0.8417
+    ],
+    [
+     0.1908,
+     0.8297
+    ],
+    [
+     0.2071,
+     0.8145
+    ],
+    [
+     0.2256,
+     0.8058
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "anim": "float",
+   "range": 0.12,
+   "say": "Soy una nube y llevo gotitas de lluvia.",
+   "card": "c2",
+   "model": "assets/models/arcoiris/nube1.glb",
+   "motion": "fly",
+   "walkSpeed": 0.035,
+   "height": 0.05,
+   "turn": false
+  },
+  {
+   "id": "p3",
+   "label": "Nube",
+   "pts": [
+    [
+     0.7439,
+     0.8036
+    ],
+    [
+     0.7635,
+     0.8058
+    ],
+    [
+     0.7809,
+     0.8134
+    ],
+    [
+     0.7896,
+     0.8199
+    ],
+    [
+     0.8016,
+     0.8341
+    ],
+    [
+     0.8233,
+     0.8264
+    ],
+    [
+     0.8342,
+     0.8264
+    ],
+    [
+     0.8462,
+     0.8297
+    ],
+    [
+     0.8549,
+     0.8341
+    ],
+    [
+     0.8669,
+     0.8449
+    ],
+    [
+     0.8723,
+     0.8526
+    ],
+    [
+     0.8778,
+     0.8667
+    ],
+    [
+     0.8789,
+     0.8798
+    ],
+    [
+     0.8756,
+     0.8939
+    ],
+    [
+     0.8691,
+     0.9059
+    ],
+    [
+     0.856,
+     0.9179
+    ],
+    [
+     0.77,
+     0.9179
+    ],
+    [
+     0.647,
+     0.9179
+    ],
+    [
+     0.6394,
+     0.9092
+    ],
+    [
+     0.635,
+     0.8972
+    ],
+    [
+     0.635,
+     0.8798
+    ],
+    [
+     0.6372,
+     0.8722
+    ],
+    [
+     0.6415,
+     0.8635
+    ],
+    [
+     0.6535,
+     0.8504
+    ],
+    [
+     0.672,
+     0.8417
+    ],
+    [
+     0.6873,
+     0.8417
+    ],
+    [
+     0.6938,
+     0.8308
+    ],
+    [
+     0.7112,
+     0.8145
+    ],
+    [
+     0.7297,
+     0.8058
+    ]
+   ],
+   "solid": "card",
+   "thick": true,
+   "lift": 0,
+   "anim": "float",
+   "range": 0.12,
+   "say": "¡Plic, plic! De mis gotas nace el arcoíris.",
+   "card": "c3",
+   "model": "assets/models/arcoiris/nube2.glb",
+   "motion": "fly",
+   "walkSpeed": 0.035,
+   "height": 0.05,
+   "turn": false
+  }
+ ],
+ "info": {
+  "title": "Los colores del arcoíris",
+  "cards": [
+   {
+    "id": "f0",
+    "icon": "🌈",
+    "title": "¿Cómo se forma?",
+    "text": "La luz del sol se separa en colores al pasar por las gotas de agua."
+   },
+   {
+    "id": "f1",
+    "icon": "🎨",
+    "title": "Mezclar colores",
+    "text": "Rojo + amarillo = naranja. Azul + amarillo = verde. Rojo + azul = morado."
+   },
+   {
+    "id": "c0",
+    "icon": "⭐",
+    "title": "Arcoíris",
+    "text": "¡Soy el arcoíris! Rojo, naranja, amarillo, verde, azul y morado."
+   },
+   {
+    "id": "c1",
+    "icon": "⭐",
+    "title": "Sol",
+    "text": "¡Hola! Cuando brillo después de la lluvia, aparece el arcoíris."
+   },
+   {
+    "id": "c2",
+    "icon": "⭐",
+    "title": "Nube",
+    "text": "Soy una nube y llevo gotitas de lluvia."
+   },
+   {
+    "id": "c3",
+    "icon": "⭐",
+    "title": "Nube",
+    "text": "¡Plic, plic! De mis gotas nace el arcoíris."
+   }
+  ]
+ },
+ "quiz": [
+  {
+   "q": "¿Qué necesita el arcoíris para aparecer?",
+   "options": [
+    "Sol y lluvia",
+    "Solo viento",
+    "La noche"
+   ],
+   "answer": 0,
+   "explain": "Aparece cuando el sol ilumina las gotas de lluvia."
+  },
+  {
+   "q": "Rojo + amarillo = …",
+   "options": [
+    "Verde",
+    "Naranja",
+    "Morado"
+   ],
+   "answer": 1,
+   "explain": "Rojo y amarillo hacen naranja."
+  },
+  {
+   "q": "¿Qué color va primero (arriba) en el arcoíris?",
+   "options": [
+    "Azul",
+    "Verde",
+    "Rojo"
+   ],
+   "answer": 2,
+   "explain": "El rojo va arriba, por fuera."
+  }
+ ],
+ "story": [
+  {
+   "ids": [
+    "p0"
+   ],
+   "text": "¡Soy el arcoíris! Rojo, naranja, amarillo, verde, azul y morado."
+  },
+  {
+   "ids": [
+    "p1"
+   ],
+   "text": "¡Hola! Cuando brillo después de la lluvia, aparece el arcoíris."
+  },
+  {
+   "ids": [
+    "p2"
+   ],
+   "text": "Soy una nube y llevo gotitas de lluvia."
+  },
+  {
+   "ids": [
+    "p3"
+   ],
+   "text": "¡Plic, plic! De mis gotas nace el arcoíris."
+  }
+ ]
+}

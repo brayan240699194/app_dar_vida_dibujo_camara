@@ -1,0 +1,14 @@
+{
+  "headers": [
+    {
+      "source": "**/*.@(html|js|css|json|mind|webp|png|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "cleanUrls": false
+}

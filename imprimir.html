@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imprimir lámina</title>
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    html, body { margin: 0; background: #e5e7eb; font-family: system-ui, sans-serif; }
+    .bar { position: sticky; top: 0; display: flex; gap: 8px; justify-content: center; padding: 12px; background: #1e1b4b; }
+    .bar a, .bar button { border: 0; border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 15px; text-decoration: none; cursor: pointer; }
+    .bar button { background: #22c55e; color: #fff; }
+    .bar a { background: #fff; color: #1e1b4b; }
+    img { display: block; width: min(100%, 210mm); margin: 16px auto; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+    p { text-align: center; color: #374151; font-size: 13px; padding: 0 16px; }
+    @media print {
+      .bar, p { display: none; }
+      html, body { background: #fff; }
+      img { width: 210mm; height: 297mm; margin: 0; box-shadow: none; object-fit: contain; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button onclick="window.print()">🖨️ Imprimir</button>
+    <a id="dl" download>⬇ Descargar PNG</a>
+  </div>
+  <p>Imprime al 100 % en papel A4 (sin «ajustar a la página» si cambia la proporción). Papel mate y buena luz = mejor reconocimiento.</p>
+  <img id="sheet" alt="Lámina para imprimir" />
+  <script type="module">
+    import { SHEETS, DEFAULT_SHEET, loadExtraSheets } from './js/catalog.js';
+    await loadExtraSheets();
+    // La lámina viene en el # (imprimir.html#granja); ?l= se mantiene por compatibilidad
+    const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get('l');
+    const s = SHEETS[id] || SHEETS[DEFAULT_SHEET];
+    document.title = `Imprimir · ${s.title}`;
+    const img = document.getElementById('sheet');
+    img.src = s.print;
+    document.getElementById('dl').href = s.print;
+    img.addEventListener('load', () => setTimeout(() => window.print(), 300), { once: true });
+  </script>
+</body>
+</html>

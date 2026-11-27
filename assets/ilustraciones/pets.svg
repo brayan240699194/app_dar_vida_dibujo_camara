@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <style>
+    .l{fill:#fff;stroke:#000;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+    .m{fill:none;stroke:#000;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .k{fill:#000}.w{fill:#fff}
+    .t{font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle;fill:#000}
+  </style>
+  <g id="fondo">
+    <rect class="l" x="70" y="140" width="330" height="270" rx="12"/><path class="m" d="M235 140v270M70 275h330"/>
+    <path class="m" d="M640 560Q900 520 1190 540"/>
+    <path class="l" d="M720 548q40-55 80-10q-40 30-80 10z"/><path class="l" d="M1080 540q40-50 80-5q-40 30-80 5z"/><path class="l" d="M880 545q-30 50 20 70q20-40-20-70z"/>
+    <rect class="l" x="560" y="300" width="230" height="84" rx="42"/><text class="t" x="675" y="360" font-size="52">BIRD</text>
+    <rect class="l" x="200" y="1100" width="220" height="84" rx="42"/><text class="t" x="310" y="1160" font-size="54">DOG</text>
+    <rect class="l" x="790" y="1340" width="220" height="84" rx="42"/><text class="t" x="900" y="1400" font-size="54">CAT</text>
+    <ellipse class="l" cx="310" cy="1300" rx="150" ry="40"/><path class="m" d="M230 1290q80-30 160 0"/>
+    <path class="l" d="M0 1460H1240V1754H0Z"/>
+    <g class="m">
+      <g transform="translate(140 1560)"><ellipse cx="0" cy="22" rx="30" ry="24"/><circle cx="-30" cy="-14" r="12"/><circle cx="-10" cy="-30" r="12"/><circle cx="14" cy="-30" r="12"/><circle cx="32" cy="-12" r="12"/></g>
+      <g transform="translate(420 1660) rotate(20)"><ellipse cx="0" cy="22" rx="30" ry="24"/><circle cx="-30" cy="-14" r="12"/><circle cx="-10" cy="-30" r="12"/><circle cx="14" cy="-30" r="12"/><circle cx="32" cy="-12" r="12"/></g>
+      <g transform="translate(700 1570) rotate(-15)"><ellipse cx="0" cy="22" rx="30" ry="24"/><circle cx="-30" cy="-14" r="12"/><circle cx="-10" cy="-30" r="12"/><circle cx="14" cy="-30" r="12"/><circle cx="32" cy="-12" r="12"/></g>
+      <g transform="translate(980 1670) rotate(10)"><ellipse cx="0" cy="22" rx="30" ry="24"/><circle cx="-30" cy="-14" r="12"/><circle cx="-10" cy="-30" r="12"/><circle cx="14" cy="-30" r="12"/><circle cx="32" cy="-12" r="12"/></g>
+    </g>
+    <text class="t" x="620" y="1520" font-size="36">My pets · Mis mascotas</text>
+  </g>
+
+  <g id="p-bird">
+    <path class="m" d="M880 535v20M920 535v20"/>
+    <path class="l" d="M790 470q-80-10-110 40q60 10 110-10z"/>
+    <ellipse class="l" cx="900" cy="470" rx="105" ry="78"/>
+    <path class="l" d="M860 460q50-50 100 0q-40 50-100 0z"/>
+    <circle class="l" cx="985" cy="395" r="58"/>
+    <path class="l" d="M1038 392l48 12l-48 14z"/>
+    <path class="l" d="M975 340q10-40 30-25q5-30 25-10"/>
+    <circle class="k" cx="998" cy="385" r="11"/><circle class="w" cx="1002" cy="381" r="4"/>
+  </g>
+
+  <g id="p-dog">
+    <rect class="l" x="300" y="930" width="50" height="110" rx="18"/><rect class="l" x="390" y="930" width="50" height="110" rx="18"/>
+    <rect class="l" x="470" y="930" width="50" height="110" rx="18"/><rect class="l" x="540" y="930" width="50" height="110" rx="18"/>
+    <path class="m" d="M590 860q70-30 60-110"/>
+    <ellipse class="l" cx="440" cy="880" rx="170" ry="100"/>
+    <path class="l" d="M460 845q40-30 80 0q-10 40-60 35z"/>
+    <ellipse class="l" cx="140" cy="740" rx="40" ry="80" transform="rotate(18 140 740)"/>
+    <ellipse class="l" cx="330" cy="740" rx="40" ry="80" transform="rotate(-18 330 740)"/>
+    <circle class="l" cx="235" cy="720" r="108"/>
+    <ellipse class="l" cx="225" cy="782" rx="58" ry="42"/>
+    <ellipse class="k" cx="200" cy="764" rx="20" ry="14"/>
+    <path class="m" d="M205 800q25 18 50 0"/>
+    <circle class="k" cx="200" cy="690" r="14"/><circle class="w" cx="205" cy="684" r="5"/>
+    <circle class="k" cx="268" cy="690" r="14"/><circle class="w" cx="273" cy="684" r="5"/>
+    <path class="l" d="M180 830q60 30 120 0v24q-60 30-120 0z"/>
+    <circle class="l" cx="240" cy="872" r="16"/>
+  </g>
+
+  <g id="p-cat">
+    <path class="l" d="M1050 1250q90-40 80-170q-5-40 25-40q25 60-10 170q-30 70-95 70z"/>
+    <path class="l" d="M800 1300q0-210 130-210q130 0 130 210z"/>
+    <ellipse class="l" cx="880" cy="1302" rx="52" ry="26"/><ellipse class="l" cx="985" cy="1302" rx="52" ry="26"/>
+    <path class="l" d="M830 935l-14-80l70 45z"/><path class="l" d="M975 900l70-45l-14 80z"/>
+    <circle class="l" cx="930" cy="1000" r="105"/>
+    <ellipse class="k" cx="890" cy="985" rx="14" ry="22"/><circle class="w" cx="895" cy="977" r="5"/>
+    <ellipse class="k" cx="970" cy="985" rx="14" ry="22"/><circle class="w" cx="975" cy="977" r="5"/>
+    <path class="k" d="M916 1022h28l-14 16z"/>
+    <path class="m" d="M930 1038q-18 22-36 6M930 1038q18 22 36 6"/>
+    <path class="m" d="M860 1030h-70M860 1045l-66 18M1000 1030h70M1000 1045l66 18"/>
+  </g>
+</svg>

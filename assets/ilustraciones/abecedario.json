@@ -1,0 +1,83 @@
+{
+ "title": "El abecedario: A, B, C",
+ "subtitle": "Colorea las letras y sus dibujos",
+ "subject": "Lenguaje",
+ "grade": "Inicial – 1.º",
+ "desc": "Abeja, ballena y casa: tres palabras para aprender la A, la B y la C.",
+ "intro": "Cada letra tiene un sonido. A de abeja, B de ballena y C de casa. ¿Se te ocurren otras palabras?",
+ "chars": {
+  "p-abeja": {
+   "name": "Abeja",
+   "say": "¡Bzzz! A de abeja. Hago miel con el néctar de las flores.",
+   "solid": "card",
+   "anim": "float",
+   "model": "assets/models/abecedario/abeja.glb",
+   "motion": "fly",
+   "walkSpeed": 0.07,
+   "height": 0.1
+  },
+  "p-ballena": {
+   "name": "Ballena",
+   "say": "B de ballena. ¡Soy el animal más grande del mar!",
+   "solid": "card",
+   "anim": "sway",
+   "model": "assets/models/abecedario/ballena.glb",
+   "motion": "swim",
+   "walkSpeed": 0.05,
+   "height": 0.07
+  },
+  "p-casa": {
+   "name": "Casa",
+   "say": "C de casa. Aquí vive una familia muy feliz.",
+   "solid": "card",
+   "anim": "none",
+   "model": "assets/models/abecedario/casa.glb",
+   "motion": "stay"
+  }
+ },
+ "facts": [
+  {
+   "icon": "🔤",
+   "title": "Letras y sonidos",
+   "text": "Las letras forman palabras. Di «abeja» despacio: a-be-ja. ¡Empieza con A!"
+  },
+  {
+   "icon": "🐝",
+   "title": "Las abejas",
+   "text": "Las abejas ayudan a las plantas a tener frutos al llevar polen de flor en flor."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Con qué letra empieza «ballena»?",
+   "options": [
+    "A",
+    "B",
+    "C"
+   ],
+   "answer": 1,
+   "explain": "B de ballena."
+  },
+  {
+   "q": "¿Qué palabra empieza con C?",
+   "options": [
+    "Casa",
+    "Abeja",
+    "Ballena"
+   ],
+   "answer": 0,
+   "explain": "C de casa."
+  },
+  {
+   "q": "¿Qué hacen las abejas?",
+   "options": [
+    "Leche",
+    "Miel",
+    "Huevos"
+   ],
+   "answer": 1,
+   "explain": "Las abejas hacen miel."
+  }
+ ],
+ "lang": "es-ES"
+}

@@ -1,0 +1,79 @@
+{
+ "title": "Animales de la granja",
+ "subtitle": "Colorea a la vaca, la gallina y el cerdo",
+ "subject": "Ciencias Naturales",
+ "grade": "Inicial – 2.º",
+ "desc": "La vaca, la gallina y el cerdo salen de la granja y te cuentan qué nos dan.",
+ "intro": "En la granja viven animales que ayudan a las familias. La vaca nos da leche, la gallina pone huevos y el cerdo come de todo y le encanta el barro.",
+ "chars": {
+  "p-vaca": {
+   "name": "Vaca",
+   "say": "¡Muuu! Soy la vaca. Mi leche sirve para hacer queso y yogur.",
+   "solid": "card",
+   "anim": "sway",
+   "model": "assets/models/granja/vaca.glb",
+   "walkSpeed": 0.07
+  },
+  "p-gallina": {
+   "name": "Gallina",
+   "say": "¡Coc, coc! Soy la gallina y pongo huevos cada día.",
+   "solid": "card",
+   "anim": "bounce",
+   "model": "assets/models/granja/gallina.glb",
+   "walkSpeed": 0.045
+  },
+  "p-cerdo": {
+   "name": "Cerdo",
+   "say": "¡Oinc, oinc! Soy el cerdo. Me revuelco en el barro para refrescarme.",
+   "solid": "card",
+   "anim": "bounce",
+   "model": "assets/models/granja/cerdo.glb",
+   "walkSpeed": 0.05
+  }
+ },
+ "facts": [
+  {
+   "icon": "🥛",
+   "title": "Animales que nos alimentan",
+   "text": "La leche viene de la vaca y los huevos de la gallina. ¡Hay que cuidar bien a los animales de la granja!"
+  },
+  {
+   "icon": "🐷",
+   "title": "¿Por qué el barro?",
+   "text": "Los cerdos casi no sudan: el barro los refresca y los protege del sol."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué animal nos da leche?",
+   "options": [
+    "La gallina",
+    "La vaca",
+    "El cerdo"
+   ],
+   "answer": 1,
+   "explain": "La vaca nos da leche."
+  },
+  {
+   "q": "¿Qué pone la gallina?",
+   "options": [
+    "Huevos",
+    "Lana",
+    "Miel"
+   ],
+   "answer": 0,
+   "explain": "La gallina pone huevos."
+  },
+  {
+   "q": "¿Qué sonido hace el cerdo?",
+   "options": [
+    "Muuu",
+    "Oinc",
+    "Pío"
+   ],
+   "answer": 1,
+   "explain": "El cerdo dice «oinc, oinc»."
+  }
+ ],
+ "lang": "es-ES"
+}

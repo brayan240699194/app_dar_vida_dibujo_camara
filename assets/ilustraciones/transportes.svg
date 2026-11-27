@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <style>
+    .l{fill:#fff;stroke:#000;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+    .m{fill:none;stroke:#000;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .k{fill:#000}.w{fill:#fff}
+    .t{font-family:'Arial Black','Segoe UI Black',Arial,sans-serif;font-weight:900;text-anchor:middle;fill:#000}
+  </style>
+  <g id="fondo">
+    <path class="l" d="M90 260a40 40 0 0 1 50-55a60 60 0 0 1 110-8a46 46 0 0 1 66 58z"/>
+    <path class="l" d="M930 640a34 34 0 0 1 42-46a50 50 0 0 1 92-6a38 38 0 0 1 56 52z"/>
+    <path class="l" d="M80 660a30 30 0 0 1 38-40a44 44 0 0 1 80-5a34 34 0 0 1 48 45z"/>
+    <rect class="l" x="930" y="170" width="250" height="84" rx="42"/><text class="t" x="1055" y="228" font-size="50">AIRE</text>
+    <rect class="l" x="0" y="1095" width="1240" height="120"/>
+    <g class="m"><rect x="40" y="1148" width="90" height="14" rx="7"/><rect x="220" y="1148" width="90" height="14" rx="7"/><rect x="400" y="1148" width="90" height="14" rx="7"/>
+      <rect x="580" y="1148" width="90" height="14" rx="7"/><rect x="760" y="1148" width="90" height="14" rx="7"/><rect x="940" y="1148" width="90" height="14" rx="7"/><rect x="1120" y="1148" width="90" height="14" rx="7"/></g>
+    <rect class="l" x="960" y="720" width="250" height="84" rx="42"/><text class="t" x="1085" y="778" font-size="46">TIERRA</text>
+    <path class="m" d="M60 1080V940M60 940q-40-10-40-60q0-50 40-50q40 0 40 50q0 50-40 60"/>
+    <path class="l" d="M0 1500q60-40 120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0t120 0V1754H0Z"/>
+    <path d="M60 1590q40-26 80 0t80 0M420 1630q40-26 80 0t80 0M800 1590q40-26 80 0t80 0M240 1700q40-26 80 0t80 0M960 1690q40-26 80 0t80 0" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <rect class="l" x="960" y="1280" width="250" height="84" rx="42"/><text class="t" x="1085" y="1338" font-size="50">AGUA</text>
+  </g>
+
+  <g id="p-avion">
+    <path class="l" d="M330 375l-40-120h64l78 120z"/>
+    <path class="l" d="M560 445h130l-70 165h-90z"/>
+    <path class="l" d="M300 420q0-55 85-55h430q95 0 125 55q-30 55-125 55H385q-85 0-85-55z"/>
+    <path class="l" d="M850 368q60 5 88 50h-88z"/>
+    <path class="l" d="M600 395h110l-60-110h-70z"/>
+    <circle class="l" cx="520" cy="415" r="18"/><circle class="l" cx="590" cy="415" r="18"/><circle class="l" cx="660" cy="415" r="18"/><circle class="l" cx="730" cy="415" r="18"/>
+    <path class="m" d="M330 450h440"/>
+  </g>
+
+  <g id="p-bus">
+    <rect class="l" x="300" y="820" width="640" height="230" rx="40"/>
+    <rect class="l" x="340" y="850" width="95" height="80" rx="10"/><rect class="l" x="450" y="850" width="95" height="80" rx="10"/>
+    <rect class="l" x="560" y="850" width="95" height="80" rx="10"/><rect class="l" x="670" y="850" width="95" height="80" rx="10"/>
+    <rect class="l" x="790" y="850" width="120" height="160" rx="10"/><path class="m" d="M850 850v160"/>
+    <path class="m" d="M300 960h470"/>
+    <circle class="l" cx="920" cy="1020" r="16"/>
+    <circle class="l" cx="420" cy="1060" r="56"/><circle class="k" cx="420" cy="1060" r="18"/>
+    <circle class="l" cx="800" cy="1060" r="56"/><circle class="k" cx="800" cy="1060" r="18"/>
+  </g>
+
+  <g id="p-barco" transform="translate(0 110)">
+    <path class="m" d="M640 1310V1100"/>
+    <path class="l" d="M650 1120l150 175H650z"/>
+    <path class="l" d="M630 1130l-120 165h120z"/>
+    <path class="l" d="M640 1100l60 18l-60 18z"/>
+    <path class="l" d="M320 1400h600l-85 125H405z"/>
+    <rect class="l" x="460" y="1330" width="150" height="70" rx="10"/>
+    <circle class="l" cx="500" cy="1365" r="16"/><circle class="l" cx="570" cy="1365" r="16"/>
+    <circle class="l" cx="440" cy="1455" r="14"/><circle class="l" cx="520" cy="1455" r="14"/><circle class="l" cx="600" cy="1455" r="14"/><circle class="l" cx="680" cy="1455" r="14"/><circle class="l" cx="760" cy="1455" r="14"/>
+  </g>
+</svg>

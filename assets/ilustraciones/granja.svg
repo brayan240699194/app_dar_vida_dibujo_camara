@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1754" width="1240" height="1754">
+  <!-- Lámina Viva · estilo: trazo 8 px redondeado, personajes amigables, ojos con brillo, contornos (poca tinta) para el reconocimiento -->
+  <style>
+    .l{fill:#fff;stroke:#000;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
+    .m{fill:none;stroke:#000;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+    .k{fill:#000}.w{fill:#fff}
+  </style>
+  <g id="fondo">
+    <circle class="l" cx="1080" cy="230" r="72"/>
+    <path class="m" d="M1080 120v-35M1080 340v35M970 230h-35M1190 230h35M1002 152l-24-24M1158 308l24 24M1158 152l24-24M1002 308l-24 24"/>
+    <path class="l" d="M110 300a45 45 0 0 1 55-62a65 65 0 0 1 120-10a50 50 0 0 1 72 60z"/>
+    <path class="l" d="M600 230a35 35 0 0 1 45-48a55 55 0 0 1 100-8a40 40 0 0 1 58 50z"/>
+    <path class="l" d="M90 770V520L250 405L410 520V770Z"/>
+    <path class="m" d="M60 545L250 385L440 545"/>
+    <circle class="l" cx="250" cy="500" r="36"/>
+    <rect class="l" x="180" y="610" width="140" height="160"/>
+    <path class="m" d="M180 610L320 770M320 610L180 770"/>
+    <path class="m" d="M440 700H1200M440 765H1200"/>
+    <rect class="l" x="460" y="660" width="30" height="140" rx="6"/><rect class="l" x="560" y="660" width="30" height="140" rx="6"/>
+    <rect class="l" x="660" y="660" width="30" height="140" rx="6"/><rect class="l" x="1170" y="660" width="30" height="140" rx="6"/>
+    <path class="l" d="M0 1450Q150 1395 310 1440T620 1428T930 1452T1240 1418V1754H0Z"/>
+    <g class="m">
+      <circle cx="90" cy="1560" r="14"/><circle cx="260" cy="1620" r="10"/><circle cx="430" cy="1555" r="16"/><circle cx="610" cy="1650" r="12"/>
+      <circle cx="790" cy="1570" r="15"/><circle cx="960" cy="1640" r="11"/><circle cx="1130" cy="1560" r="14"/><circle cx="1180" cy="1690" r="9"/>
+      <path d="M160 1700l10-30 10 30 30-10-30 20 30 20-30-10-10 30-10-30-30 10 30-20-30-20z"/>
+      <path d="M700 1540l8-24 8 24 24-8-24 16 24 16-24-8-8 24-8-24-24 8 24-16-24-16z"/>
+      <path d="M1040 1700l9-27 9 27 27-9-27 18 27 18-27-9-9 27-9-27-27 9 27-18-27-18z"/>
+    </g>
+  </g>
+
+  <g id="p-vaca">
+    <rect class="l" x="270" y="1120" width="60" height="170" rx="20"/><rect class="l" x="360" y="1120" width="60" height="170" rx="20"/>
+    <rect class="l" x="500" y="1120" width="60" height="170" rx="20"/><rect class="l" x="590" y="1120" width="60" height="170" rx="20"/>
+    <rect class="k" x="270" y="1262" width="60" height="30" rx="8"/><rect class="k" x="360" y="1262" width="60" height="30" rx="8"/>
+    <rect class="k" x="500" y="1262" width="60" height="30" rx="8"/><rect class="k" x="590" y="1262" width="60" height="30" rx="8"/>
+    <path class="m" d="M672 960q70 40 34 150"/><ellipse class="k" cx="706" cy="1112" rx="18" ry="24"/>
+    <rect class="l" x="240" y="900" width="440" height="260" rx="110"/>
+    <path class="l" d="M430 930q70-25 95 25q20 55-45 62q-75 2-50-87z"/>
+    <path class="l" d="M570 1040q50-15 70 25q5 45-50 45q-55-10-20-70z"/>
+    <path class="l" d="M525 1160q35 55 70 0"/>
+    <path class="l" d="M160 850q-25-60 15-75q10 40 25 62z"/><path class="l" d="M300 850q25-60-15-75q-10 40-25 62z"/>
+    <ellipse class="l" cx="120" cy="890" rx="46" ry="22" transform="rotate(-20 120 890)"/>
+    <ellipse class="l" cx="340" cy="890" rx="46" ry="22" transform="rotate(20 340 890)"/>
+    <ellipse class="l" cx="230" cy="930" rx="110" ry="100"/>
+    <ellipse class="l" cx="230" cy="995" rx="86" ry="52"/>
+    <ellipse class="k" cx="200" cy="995" rx="10" ry="14"/><ellipse class="k" cx="260" cy="995" rx="10" ry="14"/>
+    <circle class="k" cx="192" cy="905" r="15"/><circle class="w" cx="197" cy="899" r="5"/>
+    <circle class="k" cx="268" cy="905" r="15"/><circle class="w" cx="273" cy="899" r="5"/>
+  </g>
+
+  <g id="p-gallina">
+    <path class="m" d="M900 960v80l-28 22M900 1040l28 22M965 960v80l-28 22M965 1040l28 22"/>
+    <path class="l" d="M1030 830q85-85 115-20q-42 10-42 40q52-10 52 42q-62-12-95 20z"/>
+    <ellipse class="l" cx="930" cy="880" rx="132" ry="100"/>
+    <path class="l" d="M875 870q62-45 115 0q-22 65-115 40z"/>
+    <path class="l" d="M800 715q10-52 36-20q20-42 42 0q30-26 30 26z"/>
+    <path class="l" d="M800 800q-12 42 16 42q16-22 0-42z"/>
+    <circle class="l" cx="840" cy="760" r="62"/>
+    <path class="l" d="M782 768l-46 16l46 16z"/>
+    <circle class="k" cx="828" cy="748" r="12"/><circle class="w" cx="832" cy="744" r="4"/>
+  </g>
+
+  <g id="p-cerdo" transform="translate(50 20)">
+    <rect class="l" x="800" y="1300" width="46" height="80" rx="16"/><rect class="l" x="860" y="1300" width="46" height="80" rx="16"/>
+    <rect class="l" x="960" y="1300" width="46" height="80" rx="16"/><rect class="l" x="1020" y="1300" width="46" height="80" rx="16"/>
+    <path class="m" d="M1085 1225q42-22 32 20q-20 22 0 32q32 10 30-22"/>
+    <ellipse class="l" cx="930" cy="1250" rx="162" ry="106"/>
+    <path class="l" d="M718 1155l-22-72l62 42z"/><path class="l" d="M808 1142l22-72l30 72z"/>
+    <circle class="l" cx="770" cy="1220" r="90"/>
+    <ellipse class="l" cx="720" cy="1252" rx="46" ry="36"/>
+    <ellipse class="k" cx="707" cy="1252" rx="7" ry="12"/><ellipse class="k" cx="733" cy="1252" rx="7" ry="12"/>
+    <circle class="k" cx="745" cy="1192" r="12"/><circle class="w" cx="749" cy="1188" r="4"/>
+    <circle class="k" cx="805" cy="1192" r="12"/><circle class="w" cx="809" cy="1188" r="4"/>
+    <path class="m" d="M752 1292q25 20 50 0"/>
+  </g>
+</svg>
